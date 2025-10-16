@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { GalleryCard } from "@/components/landing-page/galeri-card";
+import { GalleryCard } from "@/components/landing-page/galeri/galeri-card";
 
 // Data galeri kegiatan
 const galleryData = [

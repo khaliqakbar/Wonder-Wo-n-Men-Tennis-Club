@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "../ui/button"
+import { Button } from "../../ui/button"
 
 interface CalendarViewProps {
   month: string
@@ -32,11 +32,10 @@ export function CalendarView({ month, year, days, selectedDay }: CalendarViewPro
             {day && (
               <Button
                 variant="ghost"
-                className={`h-9 w-9 rounded-full text-sm transition-colors ${
-                  day === selectedDay
+                className={`h-9 w-9 rounded-full text-sm transition-colors ${day === selectedDay
                     ? "bg-primary text-primary-foreground font-semibold"
                     : "hover:bg-accent text-foreground"
-                }`}
+                  }`}
               >
                 {day}
               </Button>

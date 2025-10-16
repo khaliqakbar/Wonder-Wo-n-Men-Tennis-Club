@@ -6,7 +6,7 @@ interface FeatureCardProps {
   description: string
 }
 
-export function FeatureCard({ icon, title, description }: FeatureCardProps) {
+export default function FeatureCard({ icon, title, description }: FeatureCardProps) {
   return (
     <div className="text-center">
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">

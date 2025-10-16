@@ -1,6 +1,6 @@
 import { Award, HeartHandshake, Users } from "lucide-react";
-import EventCard from "@/components/landing-page/event-card";
-import { FeatureCard } from "@/components/landing-page/feature-card";
+import EventCard from "@/components/landing-page/home/event-card";
+import FeatureCard from "@/components/landing-page/home/feature-card";
 import { Button } from "@/components/ui/button";
 
 const events = [

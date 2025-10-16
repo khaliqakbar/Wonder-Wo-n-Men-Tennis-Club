@@ -1,8 +1,8 @@
 "use client"
 
 import { useMemo } from "react"
-import { ActivityTable } from "@/components/landing-page/activity-table"
-import { CalendarView } from "@/components/landing-page/calendar-view"
+import { ActivityTable } from "@/components/landing-page/kegiatan/activity-table"
+import { CalendarView } from "@/components/landing-page/kegiatan/calendar-view"
 
 // 🧩 Helper untuk membuat array tanggal dalam satu bulan
 function generateDays(year: number, month: number) {
