@@ -25,13 +25,13 @@ export default function Page() {
     <div className="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col">
       {/* Hero Section */}
       <section
-        className="container flex flex-col justify-center items-center text-center bg-cover bg-no-repeat min-h-[480px] px-4"
+        className="flex flex-col justify-center items-center text-center bg-cover bg-no-repeat min-h-[550px] px-4"
         style={{
           backgroundImage:
             "linear-gradient(rgba(17, 33, 17, 0.5) 0%, rgba(17, 33, 17, 0.8) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9puHDEW-k7QDtB8AOBkDoCErgrzYQ9QhjY8KUggANDTOwbMCA6SeE8f87Cy-BtOH8lcOAjUB_WPGyFzAm7IVPaLs_DQ-KAR_KqnuZ1r8fj25zRoTAN4pjqxLNvmLzJsMYbNw9NRjL8oplbsVJA8YeVvuVePDtoTT0m7N2tWIR21U2zxQOXxaYrXOEmvVm0uupUlzrBbENIL__UuW8-ULgolbnw1cdzOdxsTBBslDTv0Eetq1nwD207VQTACSmTan5Jpv_hAELuROF')",
         }}
       >
-        <div className="max-w-2xl text-white space-y-2">
+        <div className=" text-white space-y-2">
           <h1 className="text-4xl font-black leading-tight">
             Selamat Datang di Klub Tenis Kampus
           </h1>
