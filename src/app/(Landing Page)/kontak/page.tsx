@@ -1,4 +1,4 @@
-import { Icon, Instagram, Mail, Map, PhoneCall } from "lucide-react";
+import { Instagram, Mail, MapPin, PhoneCall } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,7 +38,7 @@ export default function Page() {
               <div className="p-6 bg-section-bg dark:bg-section-bg-dark rounded-xl space-y-6">
                 <div className="flex items-center gap-4">
                   <div className="text-primary-active flex items-center justify-center rounded-lg bg-primary/20 size-12">
-                    <Map />
+                    <MapPin />
                   </div>
                   <div>
                     <h3 className="font-bold">Alamat Klub</h3>
@@ -81,11 +81,11 @@ export default function Page() {
               <div className="p-6 bg-section-bg dark:bg-section-bg-dark rounded-xl">
                 <h3 className="text-lg font-bold mb-4">Ikuti Kami</h3>
                 <div className="flex gap-4">
-                  {kontak.map((sosmed, i) => {
+                  {kontak.map((sosmed) => {
                     const Icon = sosmed.icon;
                     return (
                       <Link
-                        key={i}
+                        key={sosmed.name}
                         href=""
                         target="_blank"
                         className="flex items-center justify-center size-12 bg-white dark:bg-gray-700 rounded-full text-text-secondary hover:bg-primary/20 hover:text-primary-active transition"
