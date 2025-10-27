@@ -30,7 +30,15 @@ const events = [
 export default function Home() {
   return (
     <main>
-      <section className='relative flex min-h-[60vh] items-center justify-center bg-[linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.6)),url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkquaFEUXxusSF6Ghct5VFcaJz9hDPXI-0cXojaB7l0xQEdXv4UZOGS4VMP6czpsEnAUSrtgIrfwbn76S_aPGAziWU0QI1wjT2-x1C7SsQGGY5onWpamLbQ2-WlVHvP2rqVzfJhpGvXv2QTfx_tO--wfQi8jmf3U5ZcM7Y39-438rHMmvm_GrVNBArY-iEO902dcDb3fOq06rU69pPkn_krfQhjlxNvN3ghB5vNzINsbpm6-EA7MrqMH4a8hkP01WmcIpXMjuyt6F5")] bg-cover bg-center py-20 text-center text-white'>
+      <section
+        className="relative flex min-h-[60vh] items-center justify-center py-20 text-center text-white"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkquaFEUXxusSF6Ghct5VFcaJz9hDPXI-0cXojaB7l0xQEdXv4UZOGS4VMP6czpsEnAUSrtgIrfwbn76S_aPGAziWU0QI1wjT2-x1C7SsQGGY5onWpamLbQ2-WlVHvP2rqVzfJhpGvXv2QTfx_tO--wfQi8jmf3U5ZcM7Y39-438rHMmvm_GrVNBArY-iEO902dcDb3fOq06rU69pPkn_krfQhjlxNvN3ghB5vNzINsbpm6-EA7MrqMH4a8hkP01WmcIpXMjuyt6F5")',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-black tracking-tighter sm:text-5xl md:text-6xl">
             Selamat Datang di Ace Tennis Club

@@ -4,9 +4,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 export default function page() {
   return (
     <div className="p-5 space-y-8">
-      <section>
-        <h1 className="font-bold text-3xl">Dashboard Admin</h1>
-      </section>
       <section className="w-full flex flex-col gap-5">
         <div className="flex justify-between items-center">
           <h2 className="font-semibold text-2xl">Kegiatan Mendatang</h2>

@@ -1,7 +1,6 @@
 import { Building, PersonStanding, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// app/page.tsx
 const about = [
   {
     icon: <Building />,
