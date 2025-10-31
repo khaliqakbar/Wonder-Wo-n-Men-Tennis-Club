@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -29,7 +29,7 @@ export default function page() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: "",
-      password: ""
+      password: "",
     },
   });
 
@@ -37,25 +37,22 @@ export default function page() {
     console.log(values);
   }
   return (
-    <main className="grid h-screen place-items-center">
-      <Card className="w-[450px]">
+    <main className="grid grid-cols-1 place-items-center h-screen">
+      <Card className="w-full max-w-sm">
         <CardHeader>
-          <h1 className="text-center font-bold text-2xl">Login</h1>
+          <CardTitle className="text-center text-3xl">Admin Login</CardTitle>
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 ">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <FormField
                 control={form.control}
                 name="username"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Username/Email</FormLabel>
+                    <FormLabel>Username</FormLabel>
                     <FormControl>
-                      <Input
-                        placeholder="Masukan username atau email"
-                        {...field}
-                      />
+                      <Input placeholder="john doe" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -68,13 +65,19 @@ export default function page() {
                   <FormItem>
                     <FormLabel>Password</FormLabel>
                     <FormControl>
-                      <Input placeholder="Masukan Password" {...field} />
+                      <Input
+                        placeholder="********"
+                        type="password"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full">Submit</Button>
+              <Button type="submit" className="w-full">
+                Login
+              </Button>
             </form>
           </Form>
         </CardContent>
@@ -82,4 +85,3 @@ export default function page() {
     </main>
   );
 }
-
