@@ -8,13 +8,15 @@ import {
   SidebarMenu,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { useAuth } from "@/context/auth-context";
 
 export function NavUser() {
+  const { logout } = useAuth()
 
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <Button className="w-full">
+        <Button onClick={() => logout()} className="w-full">
           <LogOut />
           Log Out
         </Button>

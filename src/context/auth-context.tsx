@@ -7,6 +7,7 @@ import type { TUser } from "@/libs/types";
 export const AuthContext = createContext(
   {} as {
     user: TUser | null;
+    authenticated: boolean
     login: ({ email, password }: TUserLoginSchema) => void;
     logout: () => void;
   },

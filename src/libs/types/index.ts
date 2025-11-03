@@ -7,3 +7,11 @@ export type TUser = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type TTokenCheckResponse = {
+  dataToken: {
+    ID_User: string;
+    role: string;
+  };
+  message?: string;
+};

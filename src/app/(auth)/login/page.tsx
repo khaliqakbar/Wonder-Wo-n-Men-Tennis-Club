@@ -27,11 +27,10 @@ export default function page() {
   });
 
   async function onSubmit(values: TUserLoginSchema) {
-    const res = await login({
+    login({
       email: values.email,
       password: values.password
     });
-    console.log(res);
   }
   return (
     <main className="grid grid-cols-1 place-items-center h-screen">
