@@ -1,5 +1,5 @@
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface GaleriFiltersProps {
   searchQuery: string;
@@ -39,7 +39,10 @@ export default function GaleriFilters({
       />
 
       {/* Buttons */}
-      <Button onClick={onApplyFilter} className="bg-green-600 hover:bg-green-700 text-white">
+      <Button
+        onClick={onApplyFilter}
+        className="bg-green-600 hover:bg-green-700 text-white"
+      >
         Terapkan Filter
       </Button>
       <Button onClick={onReset} variant="outline">

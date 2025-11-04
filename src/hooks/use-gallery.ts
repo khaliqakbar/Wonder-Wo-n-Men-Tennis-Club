@@ -1,10 +1,12 @@
+"use client"
+
 import { useCallback, useEffect, useState } from "react";
 import { getAllGallery } from "@/libs/apis";
 
 export interface GalleryItem {
   id: string;
   title: string;
-  date: string;
+  date: string; // kita isi dari event.startDate
   imageUrl: string;
 }
 
@@ -21,7 +23,19 @@ export function useGallery() {
     setLoading(true);
     try {
       const res = await getAllGallery();
-      const data: GalleryItem[] = Array.isArray(res) ? res : [];
+      // Pastikan format sesuai agar mudah difilter
+      const data: GalleryItem[] = Array.isArray(res)
+        ? res.map((item: any) => ({
+          id: item.id,
+          title: item.title || item.event?.title || "Tanpa Judul",
+          imageUrl: item.imageUrl || item.event?.imageUrl || "/placeholder.png",
+          date: item.event?.startDate
+            ? new Date(item.event.startDate).toISOString().split("T")[0]
+            : "Tidak diketahui",
+        }))
+        : [];
+      console.log(data)
+
       setGalleryData(data);
     } catch (err) {
       console.error("Error fetching gallery:", err);
@@ -35,15 +49,14 @@ export function useGallery() {
     fetchGallery();
   }, [fetchGallery]);
 
-  // 🔹 Logika filter
+  // 🔹 Logika filter diperbaiki
   const filteredData = (galleryData ?? []).filter((item) => {
     const matchSearch = item.title
       ?.toLowerCase()
       .includes(searchQuery.toLowerCase());
 
-    // jika dateFilter === "all" maka tampilkan semua
     const matchDate =
-      dateFilter === "all" || item.date?.startsWith(dateFilter);
+      dateFilter === "all" || item.date === dateFilter;
 
     return matchSearch && matchDate;
   });
