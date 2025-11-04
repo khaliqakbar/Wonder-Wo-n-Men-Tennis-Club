@@ -1,18 +1,31 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Search, Upload, Eye, Pencil, Trash2, ImageIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Eye, ImageIcon, Pencil, Search, Trash2, Upload } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 interface Photo {
-  id: string
-  filename: string
-  uploadDate: string
-  activity: string
-  thumbnail: string
+  id: string;
+  filename: string;
+  uploadDate: string;
+  activity: string;
+  thumbnail: string;
 }
 
 const samplePhotos: Photo[] = [
@@ -44,18 +57,20 @@ const samplePhotos: Photo[] = [
     activity: "Turnamen Internal",
     thumbnail: "/medieval-jousting-tournament.png",
   },
-]
+];
 
 export default function PhotoGalleryManager() {
-  const [searchQuery, setSearchQuery] = useState("")
-  const [filterActivity, setFilterActivity] = useState("all")
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterActivity, setFilterActivity] = useState("all");
 
   return (
     <div className="min-h-screen bg-[#f8f9f5] p-6">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-foreground">Kelola Galeri Foto</h1>
+          <h1 className="text-3xl font-bold text-foreground">
+            Kelola Galeri Foto
+          </h1>
           <Button className="bg-[#22c55e] hover:bg-[#16a34a] text-white font-medium">
             <Upload className="mr-2 h-4 w-4" />
             Unggah Foto Baru
@@ -95,24 +110,43 @@ export default function PhotoGalleryManager() {
           <Table>
             <TableHeader>
               <TableRow className="border-b border-border bg-white hover:bg-white">
-                <TableHead className="font-bold text-foreground uppercase text-xs">Foto</TableHead>
-                <TableHead className="font-bold text-foreground uppercase text-xs">Nama File</TableHead>
-                <TableHead className="font-bold text-foreground uppercase text-xs">Tanggal Upload</TableHead>
-                <TableHead className="font-bold text-foreground uppercase text-xs">Kegiatan</TableHead>
-                <TableHead className="font-bold text-foreground uppercase text-xs text-right">Aksi</TableHead>
+                <TableHead className="font-bold text-foreground uppercase text-xs">
+                  Foto
+                </TableHead>
+                <TableHead className="font-bold text-foreground uppercase text-xs">
+                  Nama File
+                </TableHead>
+                <TableHead className="font-bold text-foreground uppercase text-xs">
+                  Tanggal Upload
+                </TableHead>
+                <TableHead className="font-bold text-foreground uppercase text-xs">
+                  Kegiatan
+                </TableHead>
+                <TableHead className="font-bold text-foreground uppercase text-xs text-right">
+                  Aksi
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {samplePhotos.map((photo) => (
-                <TableRow key={photo.id} className="border-b border-border hover:bg-muted/50">
+                <TableRow
+                  key={photo.id}
+                  className="border-b border-border hover:bg-muted/50"
+                >
                   <TableCell className="py-4">
                     <div className="flex h-16 w-16 items-center justify-center rounded-md bg-muted">
                       <ImageIcon className="h-8 w-8 text-muted-foreground" />
                     </div>
                   </TableCell>
-                  <TableCell className="font-medium text-foreground">{photo.filename}</TableCell>
-                  <TableCell className="text-[#22c55e] font-medium">{photo.uploadDate}</TableCell>
-                  <TableCell className="text-[#22c55e] font-medium">{photo.activity}</TableCell>
+                  <TableCell className="font-medium text-foreground">
+                    {photo.filename}
+                  </TableCell>
+                  <TableCell className="text-[#22c55e] font-medium">
+                    {photo.uploadDate}
+                  </TableCell>
+                  <TableCell className="text-[#22c55e] font-medium">
+                    {photo.activity}
+                  </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
                       <Button
@@ -148,5 +182,5 @@ export default function PhotoGalleryManager() {
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -27,11 +27,6 @@ const data = {
       url: "/admin/kegiatan",
       icon: PieChart,
     },
-    {
-      name: "Galeri",
-      url: "/admin/galeri",
-      icon: PieChart,
-    },
   ],
 };
 
