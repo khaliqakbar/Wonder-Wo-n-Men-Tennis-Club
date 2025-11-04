@@ -34,3 +34,14 @@ export function getUserDataFromSessionStorage(): TUser | null {
 export function removeUserDataFromSessionStorage() {
   sessionStorage.removeItem("user_data");
 }
+
+export function generateDays(year: number, month: number) {
+  const firstDay = new Date(year, month, 1).getDay(); // hari pertama (0=minggu)
+  const totalDays = new Date(year, month + 1, 0).getDate(); // jumlah hari dalam bulan
+  const days: (number | null)[] = [];
+
+  for (let i = 0; i < firstDay; i++) days.push(null);
+  for (let d = 1; d <= totalDays; d++) days.push(d);
+
+  return days;
+}

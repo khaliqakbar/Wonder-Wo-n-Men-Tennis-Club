@@ -14,3 +14,21 @@ export async function checkAccessToken(
     },
   }).then((response) => response.json());
 }
+
+export async function getAllEvents() {
+  try {
+    const res = await fetch(`${API_URL}/events`, {
+      cache: "no-store",
+    })
+
+    if (!res.ok) {
+      throw new Error(`Failed to fetch events: ${res.status}`)
+    }
+
+    const data = await res.json()
+    return data.data
+  } catch (error) {
+    console.error("Error fetching events:", error)
+    return []
+  }
+}

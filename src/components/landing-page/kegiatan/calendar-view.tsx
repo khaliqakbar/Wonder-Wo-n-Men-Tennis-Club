@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import { Button } from "../../ui/button"
+import { Button } from "../../ui/button";
 
 interface CalendarViewProps {
-  month: string
-  year: number
-  days: (number | null)[]
-  selectedDay?: number
+  month: string;
+  year: number;
+  days: (number | null)[];
+  selectedDay?: number;
 }
 
 export function CalendarView({ month, year, days, selectedDay }: CalendarViewProps) {
-  const weekDays = ["M", "S", "S", "R", "K", "J", "S"]
+  const weekDays = ["M", "S", "S", "R", "K", "J", "S"];
 
   return (
     <div className="bg-card rounded-lg border border-border p-6 shadow-sm">
@@ -21,21 +21,30 @@ export function CalendarView({ month, year, days, selectedDay }: CalendarViewPro
       </div>
 
       <div className="grid grid-cols-7 gap-2">
-        {weekDays.map((day, index) => (
-          <div key={index} className="text-center text-sm font-medium text-muted-foreground py-2">
+        {/* Gunakan nama hari sebagai key */}
+        {weekDays.map((day) => (
+          <div
+            key={`weekday-${day}`}
+            className="text-center text-sm font-medium text-muted-foreground py-2"
+          >
             {day}
           </div>
         ))}
 
-        {days.map((day, index) => (
-          <div key={index} className="aspect-square flex items-center justify-center">
+        {/* Gunakan kombinasi month-year-day sebagai key yang unik */}
+        {days.map((day, i) => (
+          <div
+            key={day ? `${year}-${month}-${day}` : `empty-${i}`}
+            className="aspect-square flex items-center justify-center"
+          >
             {day && (
               <Button
                 variant="ghost"
-                className={`h-9 w-9 rounded-full text-sm transition-colors ${day === selectedDay
+                className={`h-9 w-9 rounded-full text-sm transition-colors ${
+                  day === selectedDay
                     ? "bg-primary text-primary-foreground font-semibold"
                     : "hover:bg-accent text-foreground"
-                  }`}
+                }`}
               >
                 {day}
               </Button>
@@ -44,5 +53,5 @@ export function CalendarView({ month, year, days, selectedDay }: CalendarViewPro
         ))}
       </div>
     </div>
-  )
+  );
 }
