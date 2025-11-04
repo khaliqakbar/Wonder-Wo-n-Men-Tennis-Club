@@ -31,6 +31,21 @@ export default function ActivityContainer({
   // nanti getAllEvents bisa diganti dengan fetch data dari API jika ingin real-time
   const [activities, setActivities] = useState<any[]>([]);
 
+  const prevActivityDates = activities
+    .filter((a) => {
+      const d = new Date(a.startDate);
+      return d.getMonth() === prevMonth && d.getFullYear() === prevMonthYear;
+    })
+    .map((a) => new Date(a.startDate).getDate());
+
+  // Ambil semua tanggal untuk bulan saat ini
+  const currentActivityDates = activities
+    .filter((a) => {
+      const d = new Date(a.startDate);
+      return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+    })
+    .map((a) => new Date(a.startDate).getDate());
+
   // Fetch data saat komponen mount
   useEffect(() => {
     getAllEvents().then((data) => setActivities(data));
@@ -42,22 +57,24 @@ export default function ActivityContainer({
         {/* Kalender bulan sebelumnya */}
         <CalendarView
           month={monthNames[prevMonth]}
-          monthIndex={prevMonth} // pastikan ini 0-based
+          monthIndex={prevMonth}
           year={prevMonthYear}
           days={prevDays}
           selectedDate={selectedDate}
+          activityDates={prevActivityDates}
           onSelectDay={(day, month, year) =>
-            setSelectedDate(new Date(year, month, day)) // day langsung pakai, jangan dikurangi
+            setSelectedDate(new Date(year, month, day))
           }
         />
 
         {/* Kalender bulan saat ini */}
         <CalendarView
           month={monthNames[currentMonth]}
-          monthIndex={currentMonth} // pastikan 0-based
+          monthIndex={currentMonth}
           year={currentYear}
           days={currentDays}
           selectedDate={selectedDate}
+          activityDates={currentActivityDates}
           onSelectDay={(day, month, year) =>
             setSelectedDate(new Date(year, month, day))
           }

@@ -10,6 +10,7 @@ interface CalendarViewProps {
   days: (number | null)[];
   selectedDate?: Date;
   onSelectDay?: (day: number, month: number, year: number) => void; // kirim info lengkap
+  activityDates?: number[]; // array tanggal yang ada kegiatan
 }
 
 export function CalendarView({
@@ -19,6 +20,7 @@ export function CalendarView({
   days,
   selectedDate,
   onSelectDay,
+  activityDates
 }: CalendarViewProps) {
   const weekDays = ["M", "S", "S", "R", "K", "J", "S"];
 
@@ -41,34 +43,38 @@ export function CalendarView({
         ))}
 
         {days.map((day, i) => {
+          if (day === null) return <div key={`empty-${i + 1}`} className="aspect-square"></div>;
+
           const isSelected =
             selectedDate &&
             selectedDate.getDate() === day &&
             selectedDate.getMonth() === monthIndex &&
             selectedDate.getFullYear() === year;
 
+          const hasActivity = activityDates?.includes(day);
+
           return (
             <div
-              key={day ? `${year}-${month}-${day}` : `empty-${i}`}
-              className="aspect-square flex items-center justify-center"
+              key={`${year}-${month}-${day}`}
+              className="aspect-square flex flex-col items-center justify-center"
             >
-              {day && (
-                <Button
-                  variant="ghost"
-                  className={`h-9 w-9 rounded-full text-sm transition-colors ${isSelected
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "hover:bg-accent text-foreground"
-                    }`}
-                  onClick={() =>
-                    onSelectDay && onSelectDay(day, monthIndex, year)
-                  }
-                >
-                  {day}
-                </Button>
-              )}
+              <Button
+                variant="ghost"
+                className={`h-9 w-9 rounded-full text-sm transition-colors ${isSelected
+                  ? "bg-primary text-primary-foreground font-semibold"
+                  : "hover:bg-accent text-foreground"
+                  }`}
+                onClick={() =>
+                  onSelectDay && onSelectDay(day, monthIndex, year)
+                }
+              >
+                {day}
+              </Button>
+              {hasActivity && <span className="h-1.5 w-1.5 bg-primary rounded-full mt-1"></span>}
             </div>
           );
         })}
+
       </div>
     </div>
   );
