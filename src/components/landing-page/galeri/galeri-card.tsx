@@ -12,7 +12,7 @@ export function GalleryCard({ title, date, image }: GalleryCardProps) {
     <Card className="group relative overflow-hidden rounded-xl border-0 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
       <div className="relative aspect-[3/4] overflow-hidden">
         <Image
-          src={"https://placehold.co/600x400/png"}
+          src={image}
           alt={title}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-110"
