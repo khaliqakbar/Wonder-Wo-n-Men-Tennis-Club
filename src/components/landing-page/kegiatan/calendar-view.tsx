@@ -1,15 +1,25 @@
 "use client";
 
-import { Button } from "../../ui/button";
+import { Button } from "@/components/ui/button";
+
 
 interface CalendarViewProps {
   month: string;
   year: number;
+  monthIndex: number; // tambahkan index bulan untuk pengecekan
   days: (number | null)[];
-  selectedDay?: number;
+  selectedDate?: Date;
+  onSelectDay?: (day: number, month: number, year: number) => void; // kirim info lengkap
 }
 
-export function CalendarView({ month, year, days, selectedDay }: CalendarViewProps) {
+export function CalendarView({
+  month,
+  year,
+  monthIndex,
+  days,
+  selectedDate,
+  onSelectDay,
+}: CalendarViewProps) {
   const weekDays = ["M", "S", "S", "R", "K", "J", "S"];
 
   return (
@@ -21,37 +31,46 @@ export function CalendarView({ month, year, days, selectedDay }: CalendarViewPro
       </div>
 
       <div className="grid grid-cols-7 gap-2">
-        {/* Gunakan nama hari sebagai key */}
-        {weekDays.map((day) => (
+        {weekDays.map((day, index) => (
           <div
-            key={`weekday-${day}`}
+            key={`weekday-${day}-${index + 1}`}
             className="text-center text-sm font-medium text-muted-foreground py-2"
           >
             {day}
           </div>
         ))}
 
-        {/* Gunakan kombinasi month-year-day sebagai key yang unik */}
-        {days.map((day, i) => (
-          <div
-            key={day ? `${year}-${month}-${day}` : `empty-${i}`}
-            className="aspect-square flex items-center justify-center"
-          >
-            {day && (
-              <Button
-                variant="ghost"
-                className={`h-9 w-9 rounded-full text-sm transition-colors ${
-                  day === selectedDay
+        {days.map((day, i) => {
+          const isSelected =
+            selectedDate &&
+            selectedDate.getDate() === day &&
+            selectedDate.getMonth() === monthIndex &&
+            selectedDate.getFullYear() === year;
+
+          return (
+            <div
+              key={day ? `${year}-${month}-${day}` : `empty-${i}`}
+              className="aspect-square flex items-center justify-center"
+            >
+              {day && (
+                <Button
+                  variant="ghost"
+                  className={`h-9 w-9 rounded-full text-sm transition-colors ${isSelected
                     ? "bg-primary text-primary-foreground font-semibold"
                     : "hover:bg-accent text-foreground"
-                }`}
-              >
-                {day}
-              </Button>
-            )}
-          </div>
-        ))}
+                    }`}
+                  onClick={() =>
+                    onSelectDay && onSelectDay(day, monthIndex, year)
+                  }
+                >
+                  {day}
+                </Button>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 }
+

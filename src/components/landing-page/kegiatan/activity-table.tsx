@@ -10,18 +10,22 @@ interface Activity {
 
 interface ActivityTableProps {
   activities: Activity[];
+  selectedDate: Date; // tambahkan
 }
 
-export function ActivityTable({ activities }: ActivityTableProps) {
-  // 🕒 Ambil tanggal hari ini (tanpa jam)
-  const today = new Date();
-  const todayDate = today.toISOString().split("T")[0]; // Format YYYY-MM-DD
+export function ActivityTable({ activities, selectedDate }: ActivityTableProps) {
+  const selectedDateStr = selectedDate.toISOString().split("T")[0];
 
-  // 🔍 Filter hanya kegiatan yang dimulai hari ini
-  const todayActivities = activities.filter((activity) => {
-    const startDate = new Date(activity.startDate).toISOString().split("T")[0];
-    return startDate === todayDate;
+  const filteredActivities = activities.filter((activity) => {
+    const activityDate = new Date(activity.startDate);
+
+    return (
+      activityDate.getFullYear() === selectedDate.getFullYear() &&
+      activityDate.getMonth() === selectedDate.getMonth() &&
+      activityDate.getDate() === selectedDate.getDate()
+    );
   });
+
 
   return (
     <div className="bg-accent/40 rounded-lg p-6 shadow-sm">
@@ -29,30 +33,22 @@ export function ActivityTable({ activities }: ActivityTableProps) {
         <Table className="w-full">
           <TableHeader>
             <TableRow className="border-b border-border">
-              <TableCell className="text-left py-3 px-4 text-sm font-semibold text-foreground">
-                Tanggal
-              </TableCell>
-              <TableCell className="text-left py-3 px-4 text-sm font-semibold text-foreground">
-                Waktu
-              </TableCell>
-              <TableCell className="text-left py-3 px-4 text-sm font-semibold text-foreground">
-                Tempat
-              </TableCell>
-              <TableCell className="text-left py-3 px-4 text-sm font-semibold text-foreground">
-                Judul
-              </TableCell>
+              <TableCell>Tanggal</TableCell>
+              <TableCell>Waktu</TableCell>
+              <TableCell>Tempat</TableCell>
+              <TableCell>Judul</TableCell>
             </TableRow>
           </TableHeader>
 
           <TableBody>
-            {todayActivities.length === 0 ? (
+            {filteredActivities.length === 0 ? (
               <tr>
                 <td colSpan={4} className="text-center py-6 text-muted-foreground text-sm">
-                  Tidak ada kegiatan hari ini.
+                  Tidak ada kegiatan pada tanggal ini.
                 </td>
               </tr>
             ) : (
-              todayActivities.map((activity) => {
+              filteredActivities.map((activity) => {
                 const start = new Date(activity.startDate);
                 const end = new Date(activity.endDate);
                 const date = start.toLocaleDateString("id-ID", {
@@ -64,19 +60,16 @@ export function ActivityTable({ activities }: ActivityTableProps) {
                   .getMinutes()
                   .toString()
                   .padStart(2, "0")} - ${end
-                  .getHours()
-                  .toString()
-                  .padStart(2, "0")}:${end.getMinutes().toString().padStart(2, "0")}`;
+                    .getHours()
+                    .toString()
+                    .padStart(2, "0")}:${end.getMinutes().toString().padStart(2, "0")}`;
 
                 return (
-                  <TableRow
-                    key={activity.id}
-                    className="border-b border-border/50 last:border-0 hover:bg-accent/60 transition-colors"
-                  >
-                    <TableCell className="py-3 px-4 text-sm text-foreground">{date}</TableCell>
-                    <TableCell className="py-3 px-4 text-sm text-muted-foreground">{time}</TableCell>
-                    <TableCell className="py-3 px-4 text-sm text-muted-foreground">{activity.location}</TableCell>
-                    <TableCell className="py-3 px-4 text-sm text-muted-foreground">{activity.title}</TableCell>
+                  <TableRow key={activity.id}>
+                    <TableCell>{date}</TableCell>
+                    <TableCell>{time}</TableCell>
+                    <TableCell>{activity.location}</TableCell>
+                    <TableCell>{activity.title}</TableCell>
                   </TableRow>
                 );
               })
