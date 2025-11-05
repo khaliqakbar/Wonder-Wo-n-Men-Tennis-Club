@@ -49,3 +49,21 @@ export async function getAllGallery() {
     return []
   }
 }
+
+export async function createEvent(formData: FormData) {
+  try {
+    const res = await fetch(`${API_URL}/event`, {
+      method: "POST",
+      body: formData
+    })
+    if (!res.ok) {
+      throw new Error(`Failed to fetch events: ${res.status}`)
+    }
+    const data = await res.json()
+    console.log(data)
+    return data
+
+  } catch (error) {
+    console.error("error", error)
+  }
+}

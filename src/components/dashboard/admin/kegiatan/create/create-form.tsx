@@ -3,8 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import type * as z from "zod";
-
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -21,12 +20,14 @@ import {
   DropzoneEmptyState,
 } from "@/components/ui/shadcn-io/dropzone";
 import { Textarea } from "@/components/ui/textarea";
+import { useAuth } from "@/context/auth-context";
 import { createEvent, type TCreateEvent } from "@/libs/schema";
 import ImagePreview from "./image-preview";
 
 export default function CreateForm() {
   const [files, setFiles] = useState<File[]>([]);
   const [filePreviews, setFilePreviews] = useState<string[]>([]);
+  const { user } = useAuth();
 
   const form = useForm<TCreateEvent>({
     resolver: zodResolver(createEvent),
@@ -59,9 +60,48 @@ export default function CreateForm() {
     form.setValue("image", updatedFiles);
   };
 
-  const onSubmit = (values: z.infer<TCreateEvent>) => {
-    console.log("Form Data:", values);
-    console.log("Uploaded Files:", files);
+  const onSubmit = async (values: TCreateEvent) => {
+    if (!user?.id) {
+      return toast.error("User tidak ditemukan!");
+    }
+
+    const formData = new FormData();
+    formData.append("title", values.title);
+    formData.append("description", values.description);
+    formData.append("location", values.location);
+    formData.append("startDate", values.startDate);
+    formData.append("endDate", values.endDate);
+    formData.append("createdBy", user?.id);
+
+    // Tambahkan file dari Dropzone
+    files.forEach((file) => {
+      formData.append("image", file); // ✅ tidak ada return
+    })
+
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API}/event`, {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        toast.success("Event berhasil dibuat!");
+        console.log("Event:", data.event);
+        console.log("Gallery:", data.gallery);
+        // reset form atau redirect jika perlu
+        form.reset();
+        setFiles([]);
+        setFilePreviews([]);
+      } else {
+        toast.error(data.message || "Gagal membuat event");
+        console.error("Error:", data);
+      }
+    } catch (error) {
+      toast.error("Terjadi kesalahan saat submit");
+      console.error(error);
+    }
   };
 
   return (
