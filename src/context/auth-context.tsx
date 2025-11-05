@@ -8,6 +8,7 @@ export const AuthContext = createContext(
   {} as {
     user: TUser | null;
     authenticated: boolean
+    token: string
     login: ({ email, password }: TUserLoginSchema) => void;
     logout: () => void;
   },

@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/table";
 import { deleteEventAction } from "@/libs/action";
 import type { TEvent } from "@/libs/types";
-import { formatDate } from "@/libs/utils";
+import { formatDate, getAccessTokenFromCookie } from "@/libs/utils";
 
 interface kegiatanTableContainerProps {
   data: TEvent[];
@@ -23,9 +23,10 @@ interface kegiatanTableContainerProps {
 export default function KegiatanTableContainer({
   data,
 }: kegiatanTableContainerProps) {
+  const token = getAccessTokenFromCookie()
   const pathname = usePathname();
   const handleDelete = async (id: string) => {
-    await deleteEventAction(id, pathname);
+    await deleteEventAction(id, pathname, token);
   };
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">

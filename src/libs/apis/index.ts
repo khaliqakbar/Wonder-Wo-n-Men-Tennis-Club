@@ -52,12 +52,16 @@ export async function getEventById(id: string) {
   }
 }
 
-export async function deleteEvent(id: string) {
+export async function deleteEvent(id: string, token: string) {
   try {
+    const parsedToken = JSON.parse(token);
     const res = await fetch(`${API_URL}/event/${id}`, {
-      method: "DELETE"
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${parsedToken}`
+      }
     })
-    
+
     if (!res.ok) {
       throw new Error(`Failed to delete event: ${res.status}`);
     }
@@ -88,10 +92,14 @@ export async function getAllGallery() {
   }
 }
 
-export async function createEvent(formData: FormData) {
+export async function createEvent(formData: FormData, token: string) {
   try {
+    const parsedToken = JSON.parse(token);
     const res = await fetch(`${API_URL}/event`, {
       method: "POST",
+      headers: {
+        Authorization: `Bearer ${parsedToken}`
+      },
       body: formData
     })
     if (!res.ok) {

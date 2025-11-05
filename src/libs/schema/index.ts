@@ -11,7 +11,7 @@ export const userLoginSchema = z.object({
 
 export type TUserLoginSchema = z.infer<typeof userLoginSchema>;
 
-export const createEvent = z.object({
+export const ZcreateEvent = z.object({
   title: z.string().min(3, "Judul harus diisi"),
   description: z.string().min(10, "Deskripsi minimal 10 karakter"),
   location: z.string().min(3, "Lokasi harus diisi"),
@@ -20,4 +20,4 @@ export const createEvent = z.object({
   image: z.any().optional(),
 });
 
-export type TCreateEvent = z.infer<typeof createEvent>
+export type TCreateEvent = z.infer<typeof ZcreateEvent>

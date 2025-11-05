@@ -21,16 +21,19 @@ import {
 } from "@/components/ui/shadcn-io/dropzone";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/context/auth-context";
-import { createEvent, type TCreateEvent } from "@/libs/schema";
+import { createEvent } from "@/libs/apis";
+import { type TCreateEvent, ZcreateEvent } from "@/libs/schema";
 import ImagePreview from "./image-preview";
+import { getAccessTokenFromCookie } from "@/libs/utils";
 
 export default function CreateForm() {
   const [files, setFiles] = useState<File[]>([]);
   const [filePreviews, setFilePreviews] = useState<string[]>([]);
   const { user } = useAuth();
+  const token = getAccessTokenFromCookie()
 
   const form = useForm<TCreateEvent>({
-    resolver: zodResolver(createEvent),
+    resolver: zodResolver(ZcreateEvent),
     defaultValues: {
       title: "",
       description: "",
@@ -76,17 +79,12 @@ export default function CreateForm() {
     // Tambahkan file dari Dropzone
     files.forEach((file) => {
       formData.append("image", file); // ✅ tidak ada return
-    })
+    });
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API}/event`, {
-        method: "POST",
-        body: formData,
-      });
+      const data = await createEvent(formData, token);
 
-      const data = await res.json();
-
-      if (res.ok) {
+      if (data.ok) {
         toast.success("Event berhasil dibuat!");
         console.log("Event:", data.event);
         console.log("Gallery:", data.gallery);

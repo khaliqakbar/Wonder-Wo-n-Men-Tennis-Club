@@ -15,6 +15,7 @@ export default function AuthProviders({
 }) {
   const [user, setUser] = useState<TUser | null>(null);
   const [authenticated, setAuthenticated] = useState<boolean>(false);
+  const [token, setToken] = useState<string>("")
 
   const router = useRouter();
 
@@ -43,6 +44,7 @@ export default function AuthProviders({
       setAccessTokenInCookie(token);
       setUserDataInSessionStorage(userData)
       setUser(data.data);
+      setToken(token)
       setAuthenticated(true);
 
 
@@ -59,6 +61,7 @@ export default function AuthProviders({
     removeUserDataFromSessionStorage()
     setUser(null);
     setAuthenticated(false);
+    setToken("")
     toast.success("Berhasil logout");
     router.push('/')
   };
@@ -74,7 +77,7 @@ export default function AuthProviders({
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, authenticated, login, logout }}>
+    <AuthContext.Provider value={{ user, authenticated, token, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
