@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         hostname: "placehold.co"
+      },
+      {
+        hostname: "res.cloudinary.com"
       }
     ]
   }
