@@ -1,5 +1,8 @@
+"use client";
+
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -9,22 +12,34 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { deleteEventAction } from "@/libs/action";
+import type { TEvent } from "@/libs/types";
+import { formatDate } from "@/libs/utils";
 
 interface kegiatanTableContainerProps {
-  data: any
-};
+  data: TEvent[];
+}
 
-export default async function KegiatanTableContainer({ data }: kegiatanTableContainerProps) {
+export default function KegiatanTableContainer({
+  data,
+}: kegiatanTableContainerProps) {
+  const pathname = usePathname();
+  const handleDelete = async (id: string) => {
+    await deleteEventAction(id, pathname);
+  };
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">
       <Table className="w-full">
         <TableHeader className="bg-gray-50 border-b border-border">
           <TableRow>
-            <TableHead className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <TableHead className="px-6 py-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Judul Kegiatan
             </TableHead>
-            <TableHead className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Tanggal
+            <TableHead className="px-6 py-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Start Date
+            </TableHead>
+            <TableHead className="px-6 py-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              End Date
             </TableHead>
             <TableHead className="px-6 py-3 text-xs text-center font-medium uppercase tracking-wider text-muted-foreground">
               Aksi
@@ -32,7 +47,7 @@ export default async function KegiatanTableContainer({ data }: kegiatanTableCont
           </TableRow>
         </TableHeader>
         <TableBody className="divide-y divide-border">
-          {data.map((activity: any) => (
+          {data.map((activity: TEvent) => (
             <TableRow
               key={activity.id}
               className="hover:bg-gray-50 transition-colors"
@@ -41,7 +56,10 @@ export default async function KegiatanTableContainer({ data }: kegiatanTableCont
                 {activity.title}
               </TableCell>
               <TableCell className="px-6 py-4 text-sm text-muted-foreground">
-                {activity.date}
+                {formatDate(activity.startDate)}
+              </TableCell>
+              <TableCell className="px-6 py-4 text-sm text-muted-foreground">
+                {formatDate(activity.endDate)}
               </TableCell>
               <TableCell className="px-6 py-4">
                 <div className="flex gap-2 justify-center">
@@ -54,6 +72,7 @@ export default async function KegiatanTableContainer({ data }: kegiatanTableCont
                   </Button>
                   <Button
                     variant={"link"}
+                    onClick={() => handleDelete(activity.id)}
                     className="rounded p-1.5 text-red-600 hover:bg-red-50 transition-colors"
                     aria-label="Delete"
                   >

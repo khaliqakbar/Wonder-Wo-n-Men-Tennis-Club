@@ -52,7 +52,24 @@ export async function getEventById(id: string) {
   }
 }
 
+export async function deleteEvent(id: string) {
+  try {
+    const res = await fetch(`${API_URL}/event/${id}`, {
+      method: "DELETE"
+    })
+    
+    if (!res.ok) {
+      throw new Error(`Failed to delete event: ${res.status}`);
+    }
 
+    const data = await res.json();
+    return data;
+
+  } catch (error) {
+    console.error(error)
+    throw new Error(`Failed to delete event`)
+  }
+}
 
 export async function getAllGallery() {
   try {

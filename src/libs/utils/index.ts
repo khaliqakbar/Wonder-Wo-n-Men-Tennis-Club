@@ -45,3 +45,22 @@ export function generateDays(year: number, month: number) {
 
   return days;
 }
+
+export function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+
+  const options: Intl.DateTimeFormatOptions = {
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit', 
+    hour12: true,
+  };
+
+  // Format tanggal dan waktu sesuai format yang diinginkan
+  const formattedDate = date.toLocaleString('id-ID', options);
+
+  // Ganti format ke "1 Desember 2025, 09:00 AM"
+  return formattedDate.replace(',', ' pukul').replace('AM', 'AM').replace('PM', 'PM');
+}

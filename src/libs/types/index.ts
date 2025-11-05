@@ -15,3 +15,25 @@ export type TTokenCheckResponse = {
   };
   message?: string;
 };
+
+export type TGallery = {
+  id: string;
+  imageUrl: string;
+  createdAt: string;
+  uploadedBy: string;
+  eventId: string;
+};
+
+export type TEvent = {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+  startDate: string;
+  endDate: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string;
+  user: TUser;
+  galleries: TGallery[];
+};

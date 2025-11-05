@@ -1,6 +1,6 @@
 
 interface TextDescriptionProps {
-  description: any
+  description: string
 }
 
 export default function TextDescription({ description }: TextDescriptionProps) {
