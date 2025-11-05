@@ -1,10 +1,10 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import * as z from "zod";
+import type * as z from "zod";
+
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -21,39 +21,15 @@ import {
   DropzoneEmptyState,
 } from "@/components/ui/shadcn-io/dropzone";
 import { Textarea } from "@/components/ui/textarea";
-
-// ✅ Schema validasi
-const formSchema = z.object({
-  title: z.string().min(3, "Judul harus diisi"),
-  description: z.string().min(10, "Deskripsi minimal 10 karakter"),
-  location: z.string().min(3, "Lokasi harus diisi"),
-  startDate: z.string(),
-  endDate: z.string(),
-  image: z.any().optional(),
-});
+import { createEvent, type TCreateEvent } from "@/libs/schema";
+import ImagePreview from "./image-preview";
 
 export default function CreateForm() {
   const [files, setFiles] = useState<File[]>([]);
   const [filePreviews, setFilePreviews] = useState<string[]>([]);
 
-  const handleDrop = (acceptedFiles: File[]) => {
-    const newFiles = [...files, ...acceptedFiles];
-    const newPreviews = newFiles.map((file) => URL.createObjectURL(file));
-
-    setFiles(newFiles);
-    setFilePreviews(newPreviews);
-  };
-
-  const handleRemoveImage = (index: number) => {
-    const updatedFiles = files.filter((_, i) => i !== index);
-    const updatedPreviews = filePreviews.filter((_, i) => i !== index);
-
-    setFiles(updatedFiles);
-    setFilePreviews(updatedPreviews);
-  };
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<TCreateEvent>({
+    resolver: zodResolver(createEvent),
     defaultValues: {
       title: "",
       description: "",
@@ -63,7 +39,27 @@ export default function CreateForm() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
+  // === Handlers ===
+  const handleDrop = (acceptedFiles: File[]) => {
+    const newFiles = [...files, ...acceptedFiles];
+    setFiles(newFiles);
+    setFilePreviews(newFiles.map((file) => URL.createObjectURL(file)));
+
+    // Sinkron ke react-hook-form
+    form.setValue("image", newFiles);
+  };
+
+  // Hapus file
+  const handleRemoveImage = (index: number) => {
+    const updatedFiles = files.filter((_, i) => i !== index);
+    setFiles(updatedFiles);
+    setFilePreviews(updatedFiles.map((file) => URL.createObjectURL(file)));
+
+    // Sinkron ke react-hook-form
+    form.setValue("image", updatedFiles);
+  };
+
+  const onSubmit = (values: z.infer<TCreateEvent>) => {
     console.log("Form Data:", values);
     console.log("Uploaded Files:", files);
   };
@@ -158,49 +154,32 @@ export default function CreateForm() {
         <FormField
           control={form.control}
           name="image"
-          render={() => (
+          render={({ field }) => (
             <FormItem>
               <FormLabel>Gambar Kegiatan</FormLabel>
               <FormControl>
                 <div>
-                  {/* Dropzone */}
                   <Dropzone
                     maxFiles={5}
                     accept={{ "image/*": [".png", ".jpg", ".jpeg"] }}
-                    onDrop={handleDrop}
-                    onError={console.error}
-                    src={files}
+                    onDrop={(files) => {
+                      handleDrop(files);
+                      field.onChange(files); // update react-hook-form
+                    }}
                   >
                     <DropzoneEmptyState />
                     <DropzoneContent />
                   </Dropzone>
-
-                  {/* Preview di bawah Dropzone */}
                   {filePreviews.length > 0 && (
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
-                      {filePreviews.map((preview, index) => (
-                        <div
-                          // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
-                          key={index}
-                          className="relative group h-[100px] w-full rounded-lg overflow-hidden border"
-                        >
-                          {/** biome-ignore lint/performance/noImgElement: <explanation> */}
-                          <img
-                            alt={`Preview ${index}`}
-                            src={preview}
-                            className="h-full w-full object-cover"
-                          />
-                          <Button
-                            variant={"destructive"}
-                            size={"icon"}
-                            onClick={() => handleRemoveImage(index)}
-                            className="absolute top-1 right-1 bg-black/50 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition"
-                          >
-                            <X size={14} />
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
+                    <ImagePreview
+                      filePreviews={filePreviews}
+                      onRemove={(index) => {
+                        handleRemoveImage(index);
+                        // update form value juga
+                        const newFiles = files.filter((_, i) => i !== index);
+                        field.onChange(newFiles);
+                      }}
+                    />
                   )}
                 </div>
               </FormControl>
