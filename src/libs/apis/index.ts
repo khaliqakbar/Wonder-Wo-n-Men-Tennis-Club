@@ -33,6 +33,27 @@ export async function getAllEvents() {
   }
 }
 
+export async function getEventById(id: string) {
+  try {
+    const res = await fetch(`${API_URL}/event/${id}`, {
+      cache: "no-store",
+    })
+
+    if (!res.ok) {
+      throw new Error(`Failed to fetch events: ${res.status}`)
+    }
+
+    const data = await res.json()
+    console.log(data)
+    return data.data
+  } catch (error) {
+    console.error("Error fetching events:", error)
+    return []
+  }
+}
+
+
+
 export async function getAllGallery() {
   try {
     const res = await fetch(`${API_URL}/gallery`, {
