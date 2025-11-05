@@ -1,15 +1,6 @@
 import type React from "react";
 import { AppSidebar } from "@/components/dashboard/admin/app-sidebar";
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
-import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
@@ -29,9 +20,9 @@ export default function layout({
             <SidebarTrigger className="-ml-1 block lg:hidden" />
           </div>
         </header>
-        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+        <main className="flex flex-1 flex-col gap-4 p-4 pt-0">
           {children}
-        </div>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );
