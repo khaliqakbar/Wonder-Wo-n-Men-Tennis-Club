@@ -1,21 +1,28 @@
-"use client"
+"use client";
 
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import * as z from "zod"
+import { zodResolver } from "@hookform/resolvers/zod";
+import { X } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import * as z from "zod";
+import { Button } from "@/components/ui/button";
 import {
   Form,
+  FormControl,
   FormField,
   FormItem,
   FormLabel,
-  FormControl,
   FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import {
+  Dropzone,
+  DropzoneContent,
+  DropzoneEmptyState,
+} from "@/components/ui/shadcn-io/dropzone";
+import { Textarea } from "@/components/ui/textarea";
 
-// ✅ Schema untuk validasi (bisa kamu ubah sesuai kebutuhan)
+// ✅ Schema validasi
 const formSchema = z.object({
   title: z.string().min(3, "Judul harus diisi"),
   description: z.string().min(10, "Deskripsi minimal 10 karakter"),
@@ -23,9 +30,28 @@ const formSchema = z.object({
   startDate: z.string(),
   endDate: z.string(),
   image: z.any().optional(),
-})
+});
 
 export default function CreateForm() {
+  const [files, setFiles] = useState<File[]>([]);
+  const [filePreviews, setFilePreviews] = useState<string[]>([]);
+
+  const handleDrop = (acceptedFiles: File[]) => {
+    const newFiles = [...files, ...acceptedFiles];
+    const newPreviews = newFiles.map((file) => URL.createObjectURL(file));
+
+    setFiles(newFiles);
+    setFilePreviews(newPreviews);
+  };
+
+  const handleRemoveImage = (index: number) => {
+    const updatedFiles = files.filter((_, i) => i !== index);
+    const updatedPreviews = filePreviews.filter((_, i) => i !== index);
+
+    setFiles(updatedFiles);
+    setFilePreviews(updatedPreviews);
+  };
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -35,11 +61,12 @@ export default function CreateForm() {
       startDate: "",
       endDate: "",
     },
-  })
+  });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log(values)
-  }
+    console.log("Form Data:", values);
+    console.log("Uploaded Files:", files);
+  };
 
   return (
     <Form {...form}>
@@ -96,7 +123,7 @@ export default function CreateForm() {
           )}
         />
 
-        {/* Jadwal Mulai & Selesai */}
+        {/* Jadwal */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <FormField
             control={form.control}
@@ -131,29 +158,50 @@ export default function CreateForm() {
         <FormField
           control={form.control}
           name="image"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Gambar Kegiatan</FormLabel>
               <FormControl>
-                <div className="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed rounded-lg">
-                  <p className="text-sm text-center text-muted-foreground">
-                    <span className="font-semibold">Seret & lepas gambar di sini</span>, atau
-                  </p>
-                  <label
-                    htmlFor="file-upload"
-                    className="cursor-pointer mt-2 px-4 py-2 text-sm font-medium bg-muted rounded-lg hover:bg-muted/70 transition-colors"
+                <div>
+                  {/* Dropzone */}
+                  <Dropzone
+                    maxFiles={5}
+                    accept={{ "image/*": [".png", ".jpg", ".jpeg"] }}
+                    onDrop={handleDrop}
+                    onError={console.error}
+                    src={files}
                   >
-                    Pilih File
-                  </label>
-                  <input
-                    id="file-upload"
-                    type="file"
-                    className="sr-only"
-                    onChange={(e) => field.onChange(e.target.files?.[0])}
-                  />
-                  <p className="text-xs text-muted-foreground mt-2">
-                    PNG, JPG, GIF hingga 10MB
-                  </p>
+                    <DropzoneEmptyState />
+                    <DropzoneContent />
+                  </Dropzone>
+
+                  {/* Preview di bawah Dropzone */}
+                  {filePreviews.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+                      {filePreviews.map((preview, index) => (
+                        <div
+                          // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+                          key={index}
+                          className="relative group h-[100px] w-full rounded-lg overflow-hidden border"
+                        >
+                          {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                          <img
+                            alt={`Preview ${index}`}
+                            src={preview}
+                            className="h-full w-full object-cover"
+                          />
+                          <Button
+                            variant={"destructive"}
+                            size={"icon"}
+                            onClick={() => handleRemoveImage(index)}
+                            className="absolute top-1 right-1 bg-black/50 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition"
+                          >
+                            <X size={14} />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </FormControl>
               <FormMessage />
@@ -172,5 +220,5 @@ export default function CreateForm() {
         </div>
       </form>
     </Form>
-  )
+  );
 }
