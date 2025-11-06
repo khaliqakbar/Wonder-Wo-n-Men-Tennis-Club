@@ -6,8 +6,9 @@ export default function page() {
     <div>
       <div className="mx-auto max-w-4xl">
         {/* Page Heading */}
-        <Header />
-
+        <Header
+          title={"Tambah Kegiatan Form"}
+          description="Isi detail di bawah ini untuk menambahkan kegiatan baru ke dalam jadwal klub."/>
         {/* Form Container */}
         <div className="">
           <CreateForm />

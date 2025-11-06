@@ -64,13 +64,15 @@ export default function KegiatanTableContainer({
               </TableCell>
               <TableCell className="px-6 py-4">
                 <div className="flex gap-2 justify-center">
-                  <Button
-                    variant={"link"}
-                    className="rounded p-1.5 text-green-600 hover:bg-green-50 transition-colors"
-                    aria-label="Edit"
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </Button>
+                  <Link href={`kegiatan/update/${activity.id}`}>
+                    <Button
+                      variant={"link"}
+                      className="rounded p-1.5 text-green-600 hover:bg-green-50 transition-colors"
+                      aria-label="Edit"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                  </Link>
                   <Button
                     variant={"link"}
                     onClick={() => handleDelete(activity.id)}
