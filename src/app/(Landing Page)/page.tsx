@@ -41,12 +41,11 @@ export default function Home() {
       >
         <div className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-black tracking-tighter sm:text-5xl md:text-6xl">
-            Selamat Datang di Ace Tennis Club
+            Selamat Datang di Wonder Wo 'N Man Tennis Club
           </h1>
           <p className="mt-4 text-base font-light leading-relaxed sm:text-lg">
-            Klub tenis terkemuka dengan fasilitas modern dan komunitas yang
-            bersemangat. Bergabunglah dengan kami untuk meningkatkan permainan
-            Anda dan menikmati tenis dalam suasana yang bersahabat.
+           Tempat di mana semangat, gaya hidup sehat, dan keseruan tenis bertemu!
+          Bergabunglah dengan Wonder Wo 'N Man Tennis Club untuk menikmati tenis di fasilitas modern bersama komunitas yang hangat dan penuh energi. 🌟
           </p>
           <Button className="mt-8 rounded-lg bg-primary px-6 py-3 text-base font-bold text-white transition-transform hover:scale-105">
             Bergabung Sekarang
@@ -71,20 +70,12 @@ export default function Home() {
           {/* Bagian Judul */}
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Mengapa Memilih Ace Tennis Club?
+              Mengapa Memilih Wonder Wo 'N Man Tennis Club?
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400">
-              Fasilitas Kelas Dunia, Pelatihan Profesional, dan Komunitas yang
-              Aktif
+            Wonder Wo 'N Man Tennis Club menghadirkan pengalaman tenis terbaik dengan fasilitas modern, pelatih profesional, dan komunitas yang dinamis.
+            Tempat sempurna untuk berlatih, berkembang, dan menikmati setiap permainan dengan semangat juara. 🎾
             </p>
-            <p className="mt-2 max-w-3xl mx-auto text-base text-slate-600 dark:text-slate-400">
-              Ace Tennis Club menawarkan fasilitas lapangan tenis modern,
-              pelatih berpengalaman, dan komunitas yang aktif untuk mendukung
-              perkembangan tenis Anda.
-            </p>
-            <Button className="mt-8 rounded-lg border border-primary bg-transparent px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-white">
-              Lihat Fasilitas Kami
-            </Button>
           </div>
 
           {/* Bagian Fitur */}
@@ -113,7 +104,7 @@ export default function Home() {
             Siap Meningkatkan Permainan Anda?
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-lg text-slate-600 dark:text-slate-400">
-            Bergabunglah dengan Ace Tennis Club hari ini dan mulailah perjalanan
+            Bergabunglah dengan Wonder Wo 'N Man Tennis Club dan mulailah perjalanan
             tenis Anda bersama kami.
           </p>
           <Button className="mt-8 rounded-lg bg-primary px-8 py-3 text-base font-bold text-white transition-transform hover:scale-105">
