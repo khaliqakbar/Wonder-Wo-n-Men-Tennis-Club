@@ -15,11 +15,10 @@ import type { TEvent } from "@/libs/types";
 import EventActionContainer from "./event-action-container";
 
 interface NextEventProps {
-  token: string;
   data: TEvent[];
 }
 
-export default function NextEvent({ token, data }: NextEventProps) {
+export default function NextEvent({ data }: NextEventProps) {
   const pathname = usePathname();
 
   const allEvents: TEvent[] = data;
@@ -66,7 +65,6 @@ export default function NextEvent({ token, data }: NextEventProps) {
                 <TableCell className="text-center">{event.location}</TableCell>
                 <TableCell className="text-center">
                   <EventActionContainer
-                    token={token}
                     id={event.id}
                     pathname={pathname}
                   />

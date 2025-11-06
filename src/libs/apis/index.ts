@@ -73,7 +73,7 @@ export async function createEvent(formData: FormData, token: string) {
   }
 }
 
-export async function updateEvent(id: string,formData:FormData ,token: string) {
+export async function updateEvent(id: string, formData: FormData, token: string) {
   try {
     const parsedToken = JSON.parse(token);
     const res = await fetch(`${API_URL}/event/${id}`, {
@@ -81,7 +81,7 @@ export async function updateEvent(id: string,formData:FormData ,token: string) {
       headers: {
         Authorization: `Bearer ${parsedToken}`
       },
-      body:formData
+      body: formData
     })
 
     if (!res.ok) {
@@ -100,6 +100,7 @@ export async function updateEvent(id: string,formData:FormData ,token: string) {
 export async function deleteEvent(id: string, token: string) {
   try {
     const parsedToken = JSON.parse(token);
+    console.log(parsedToken)
     const res = await fetch(`${API_URL}/event/${id}`, {
       method: "DELETE",
       headers: {

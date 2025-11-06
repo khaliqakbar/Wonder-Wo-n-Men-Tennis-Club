@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { deleteEventAction } from "@/libs/action";
+import { getAccessTokenFromCookie } from "@/libs/utils";
 
 interface EventActionContainerProps {
-  token: string
   id: string
   pathname: string
 }
 
-export default function EventActionContainer({ id, pathname, token }: EventActionContainerProps) {
-
+export default function EventActionContainer({ id, pathname }: EventActionContainerProps) {
+  const token = getAccessTokenFromCookie()
   const handleDelete = async (id: string) => {
     await deleteEventAction(id, pathname, token)
   }
@@ -23,7 +23,7 @@ export default function EventActionContainer({ id, pathname, token }: EventActio
       <Button
         variant="link"
         className="text-red-500"
-        onClick={() => handleDelete(id)} 
+        onClick={() => handleDelete(id)}
       >
         Hapus
       </Button>
