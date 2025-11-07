@@ -24,7 +24,7 @@ const DARK_BG = "dark:bg-[#1a2c1a]";
             Hubungi Kami
           </h1>
           <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-yellow-400 mt-2">
-            Wonder Wo 'N Man
+            Wonder Wo 'n Men
           </h2>
           <p className="mt-6 text-lg font-light leading-relaxed sm:text-xl md:text-2xl text-gray-200">
             Punya pertanyaan tentang pendaftaran, jadwal latihan, atau

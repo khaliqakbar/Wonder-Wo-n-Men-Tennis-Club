@@ -1,8 +1,4 @@
-import {
-  Trophy,
-  Users,
-  HeartHandshake,
-} from "lucide-react";
+import { Trophy, Users, HeartHandshake } from "lucide-react";
 import EventCard from "@/components/landing-page/home/event-card";
 import FeatureCard from "@/components/landing-page/home/feature-card";
 import { Button } from "@/components/ui/button";
@@ -47,13 +43,13 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl">
             Selamat Datang di{" "}
-            <span className="text-yellow-400">Wonder Wo 'N Man</span> Tennis Club
+            <span className="text-yellow-400">Wonder Wo 'n Men</span> Tennis Club
           </h1>
           <p className="mt-6 text-lg font-light leading-relaxed sm:text-xl md:text-2xl">
-            Tempat di mana semangat, gaya hidup sehat, dan keseruan tenis
-            bertemu! Bergabunglah dengan kami dan nikmati fasilitas modern,
-            pelatih ahli, serta komunitas yang suportif.
-            <span className="ml-2 text-yellow-400">🌟</span>
+            Wonder Wo 'n Men Tennis Club adalah wadah bagi para pecinta Tennis untuk
+            berkumpul, silahturahmi, bermain, belajar, dan berbagi. Komunitas ini
+            terbuka untuk umum dan semua kalangan yang memiliki hobi dan minat bermain Tennis
+            <span className="ml-2 text-yellow-400"></span>
           </p>
           <div className="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
             <Button className="rounded-full bg-green-600 hover:bg-green-700 px-8 py-3 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02]">
@@ -65,24 +61,23 @@ export default function Home() {
 
       <hr className="my-0 border-gray-100" />
 
-      {/* 2. Keunggulan Klub 🥇 */}
+      {/* 2. Fasilitas Klub 🏅 */}
       <section className="bg-gray-50 py-16 dark:bg-slate-800/50 sm:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Mengapa Memilih Kami?
-            </h2>
-            <p className="mt-4 max-w-3xl mx-auto text-xl text-slate-600 dark:text-slate-400">
-              Wonder Wo 'N Man Tennis Club menghadirkan pengalaman tenis terbaik
-              dengan fokus pada tiga pilar utama.
-            </p>
-          </div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Level Kemampuan & Fasilitas
+          </h2>
+          <p className="mt-4 max-w-3xl mx-auto text-xl text-slate-600 dark:text-slate-400">
+            Level kemampuan anggota sangat bervariasi karenanya aturan main harus diterapkan agar permainan
+            tetap terasa kompeptitif dan menyenangkan untuk semua level, namun kami menyediakan fasilitas
+            dan lingkungan bermain yang menyenangkan untuk semua level
+          </p>
 
           <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-3">
             <FeatureCard
               icon={<Users className="h-10 w-10 text-primary-500" />}
               title="Lapangan Tenis Modern"
-              description="Nikmati permainan di lapangan berstandar internasional dengan permukaan berkualitas tinggi dan pencahayaan LED yang optimal."
+              description="Nikmati permainan di lapangan berstandar internasional dengan permukaan berkualitas tinggi dan pencahayaan LED optimal."
             />
             <FeatureCard
               icon={<Trophy className="h-10 w-10 text-primary-500" />}
@@ -91,8 +86,8 @@ export default function Home() {
             />
             <FeatureCard
               icon={<HeartHandshake className="h-10 w-10 text-primary-500" />}
-              title="Komunitas yang Aktif"
-              description="Bergabunglah dengan keluarga tenis yang ramah dan berpartisipasi dalam kegiatan sosial mingguan serta turnamen internal."
+              title="Komunitas Aktif"
+              description="Bergabunglah dengan keluarga tenis yang ramah dan ikut dalam kegiatan sosial mingguan serta turnamen internal."
             />
           </div>
         </div>
@@ -109,10 +104,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
-              <EventCard
-                key={event.title}
-                {...event}
-              />
+              <EventCard key={event.title} {...event} />
             ))}
           </div>
         </div>
@@ -123,12 +115,12 @@ export default function Home() {
       {/* 4. Call-to-Action 🚀 */}
       <section className="py-16 sm:py-24 bg-white dark:bg-slate-900">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Siap Meningkatkan Permainan anda?
+          <h2 className="mb-12 text-center text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Siap Meningkatkan Permainan Anda?
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-xl text-slate-600 dark:text-slate-400">
-            Jangan tunda lagi! Bergabunglah dengan Wonder Wo 'N Man Tennis Club
-            hari ini dan mulailah perjalanan tenis anda bersama komunitas juara.
+            Jangan tunda lagi! Bergabunglah dengan Wonder Wo 'n Men Tennis Club hari ini
+            dan mulailah perjalanan Tennis Anda bersama komunitas juara
           </p>
           <Button className="mt-8 rounded-full bg-green-600 hover:bg-green-700 px-12 py-4 text-xl font-bold text-white transition-all duration-300 hover:scale-105 shadow-lg">
             Bergabung Sekarang

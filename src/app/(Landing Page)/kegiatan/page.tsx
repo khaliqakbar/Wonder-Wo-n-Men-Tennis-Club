@@ -23,7 +23,7 @@ export default function Page() {
             Jadwal Kegiatan
           </h1>
           <p className="text-muted-foreground text-balance max-w-2xl mx-auto">
-            Ikuti terus jadwal kegiatan tenis terbaru kami. Jangan lewatkan
+            Ikuti terus jadwal kegiatan Tennis terbaru kami. Jangan lewatkan
             kesempatan untuk berpartisipasi!
           </p>
         </div>

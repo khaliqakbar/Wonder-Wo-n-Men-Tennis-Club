@@ -29,7 +29,7 @@ import Link from "next/link";
         </div>
 
         {/* Copyright */}
-        <p className="mt-8 text-sm">© 2023 Wonder Wo 'N Man Tennis Club</p>
+        <p className="mt-8 text-sm">© 2023 Wonder Wo 'n Men Tennis Club</p>
       </div>
     </footer>
   );

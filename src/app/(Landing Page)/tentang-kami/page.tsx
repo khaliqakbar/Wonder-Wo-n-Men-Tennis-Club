@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import { Users, Trophy, HeartHandshake } from "lucide-react";
 import Link from "next/link";
@@ -8,7 +6,7 @@ const about = [
   {
     icon: <Users className="w-6 h-6" />,
     title: "Komunitas Aktif",
-    desc: "Bergabunglah dengan komunitas tenis yang suportif dan aktif di berbagai kegiatan sosial serta latihan bersama.",
+    desc: "Bergabunglah dengan komunitas Tennis yang suportif dan aktif di berbagai kegiatan sosial serta latihan bersama.",
   },
   {
     icon: <Trophy className="w-6 h-6" />,
@@ -18,12 +16,11 @@ const about = [
   {
     icon: <HeartHandshake className="w-6 h-6" />,
     title: "Semangat Kebersamaan",
-    desc: "Wonder Wo 'N Man Tennis Club dibangun atas dasar kebersamaan dan semangat saling mendukung antar anggota.",
+    desc: "Wonder Wo 'n Men Tennis Club dibangun atas dasar kebersamaan dan semangat saling mendukung antar anggota.",
   },
 ];
 
 export default function Page() {
-  // Konstanta warna Tailwind untuk konsistensi
   const PRIMARY_COLOR_CLASS = "text-green-600";
   const PRIMARY_BG_CLASS = "bg-green-600";
   const LIGHT_BG = "bg-gray-50";
@@ -31,7 +28,7 @@ export default function Page() {
 
   return (
     <div className="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col">
-      {/* 1. Hero Section 🎾 */}
+      {/* 1️⃣ Hero Section 🎾 */}
       <section
         className="relative flex min-h-[75vh] items-center justify-center py-24 text-center text-white bg-cover bg-no-repeat px-6"
         style={{
@@ -42,48 +39,54 @@ export default function Page() {
       >
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl">
-            Tentang <span className="text-yellow-400">Wonder Wo 'N Man</span>{" "}
+            Tentang <span className="text-yellow-400">Wonder Wo 'N Men</span>{" "}
             Tennis Club
           </h1>
           <p className="mt-6 text-lg font-light leading-relaxed sm:text-xl md:text-2xl text-gray-200">
-            Kami berdedikasi untuk menghadirkan{" "}
-            <strong>semangat olahraga, persahabatan, dan prestasi</strong> dalam
-            satu tempat. Kami membangun komunitas yang saling mendukung dan
-            berkembang bersama. 🚀
+            <strong>Datang Main Senang</strong> salah satu program kegiatan Wonder Wo 'n Men Tennis Club yang agenda kegiatannya adalah full play atau full permainan. 
+            Namun disediakan juga pelatih bagi yang memerlukan drill dan coaching untuk mengasah keterampilan bagi yang memerlukan, 
+            dengan catatan datang lebih awal. 
           </p>
         </div>
       </section>
 
       <hr className="my-0 border-gray-100" />
 
-      {/* 2. Filosofi Kami Section */}
+      {/* 2️⃣ Filosofi Kami Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#1a2c1a] flex-1">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-10">
-            Filosofi Kami
-          </h2>
+          <div className="grid md:grid-cols-2 gap-6 items-stretch">
+            {/* Misi Kami */}
+            <div
+              className={`p-8 rounded-xl shadow-lg ${LIGHT_BG} dark:bg-gray-800 h-full flex flex-col justify-between`}
+            >
+              <h3 className={`text-2xl font-bold ${PRIMARY_COLOR_CLASS} mb-4`}>
+                Misi Kami
+              </h3>
+              <p className="text-gray-700 dark:text-gray-300 text-base leading-relaxed flex-1">
+                Tempat di mana{" "}
+                <span className="font-semibold text-green-700 dark:text-green-400">
+                  semangat
+                </span>
+                , gaya hidup sehat, dan{" "}
+                <span className="italic">keseruan Tennis</span> bertemu!
+                Bergabunglah dengan{" "}
+                <strong>Wonder Wo 'n Men Tennis Club</strong> untuk menikmati tenis
+                di fasilitas modern bersama komunitas yang hangat dan penuh energi. 🌟
+              </p>
 
-          <div className="grid md:grid-cols-2 gap-4 items-stretch">
-            {/* Card Misi Kami (Kiri) */}
-          <div
-            className={`p-8 rounded-xl shadow-lg ${LIGHT_BG} dark:bg-gray-800 h-full flex flex-col justify-between`}
-          >
-            <h3 className={`text-2xl font-bold ${PRIMARY_COLOR_CLASS} mb-4`}>
-              Misi Kami
-            </h3>
-            <p className="text-gray-700 dark:text-gray-300 text-base leading-relaxed flex-1">
-              Tempat di mana <span className="font-semibold text-green-700 dark:text-green-400">semangat</span>, 
-              gaya hidup sehat, dan <span className="italic">keseruan tenis</span> bertemu!  
-              Bergabunglah dengan <strong>Wonder Wo 'N Man Tennis Club</strong> untuk menikmati tenis 
-              di fasilitas modern bersama komunitas yang hangat dan penuh energi. 🌟  
-              <br /><br />
-              Kami tidak hanya bermain tenis — kami membangun <span className="underline decoration-green-500">komunitas olahraga </span> 
-              yang penuh inspirasi dan kebersamaan, tempat setiap pukulan membawa semangat baru. 💪🎾
-            </p>
-          </div>
+              <div className="mt-6">
+                <h4 className={`text-2xl font-bold ${PRIMARY_COLOR_CLASS} mb-2`}>
+                  Motto Kami
+                </h4>
+                <p className="text-gray-700 dark:text-gray-300">
+                  Kemenangan bukan menjadi tujuan, tetapi menjaga kesehatan dan
+                  silaturahmi yang utama. 💪🎾
+                </p>
+              </div>
+            </div>
 
-
-            {/* Kartu Keunggulan (Kanan) */}
+            {/* Keunggulan */}
             <div className="space-y-4">
               {about.map(({ icon, title, desc }) => (
                 <div
@@ -108,23 +111,25 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 3. Tombol Aksi */}
+      {/* 3️⃣ Tombol Aksi */}
       <div className="flex flex-wrap gap-4 justify-center py-10 px-4">
-        {/* Tombol Jadwal Kegiatan */}
-        <Link href="kegiatan">
-        <Button
-          className={`items-center justify-center rounded-lg h-12 px-5 transition-all duration-300 transform hover:scale-105 shadow-lg ${PRIMARY_BG_CLASS} text-white hover:bg-green-700 font-bold`}>
-          Jadwal Kegiatan
-        </Button>
+        {/* Jadwal Kegiatan */}
+        <Link href="/kegiatan">
+          <Button
+            className={`items-center justify-center rounded-lg h-12 px-5 transition-all duration-300 transform hover:scale-105 shadow-lg ${PRIMARY_BG_CLASS} text-white hover:bg-green-700 font-bold`}
+          >
+            Jadwal Kegiatan
+          </Button>
         </Link>
 
-        {/* Tombol Galeri Kegiatan */}
-        <Link href="galeri">
-        <Button
-          variant="outline"
-          className={`flex items-center justify-center rounded-lg h-12 px-5 font-bold transition-all duration-300 transform hover:scale-105 bg-white border-2 border-green-600 text-green-600 hover:bg-green-50/50`}>
-          Galeri Kegiatan
-        </Button>
+        {/* Galeri */}
+        <Link href="/galeri">
+          <Button
+            variant="outline"
+            className="flex items-center justify-center rounded-lg h-12 px-5 font-bold transition-all duration-300 transform hover:scale-105 bg-white border-2 border-green-600 text-green-600 hover:bg-green-50/50"
+          >
+            Galeri Kegiatan
+          </Button>
         </Link>
       </div>
     </div>

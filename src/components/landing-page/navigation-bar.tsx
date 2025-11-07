@@ -33,7 +33,7 @@ export default function Navbar() {
   return (
     <header className="flex justify-between items-center p-5">
       <div>
-        <h1 className="font-semibold text-2xl">Tennis Club</h1>
+        <h1 className="font-semibold text-2xl">Wonder Wo 'n Men</h1>
       </div>
       <NavigationMenu>
         <NavigationMenuList>
