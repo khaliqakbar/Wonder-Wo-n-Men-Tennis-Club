@@ -1,27 +1,31 @@
-import { Award, HeartHandshake, Users } from "lucide-react";
+import {
+  Trophy,
+  Users,
+  HeartHandshake,
+} from "lucide-react";
 import EventCard from "@/components/landing-page/home/event-card";
 import FeatureCard from "@/components/landing-page/home/feature-card";
 import { Button } from "@/components/ui/button";
 
 const events = [
   {
-    title: "Turnamen Musim Panas",
+    title: "Turnamen Musim Panas 🏆",
     description:
-      "Saksikan pertandingan seru dan dukung pemain favorit Anda di turnamen musim panas kami.",
+      "Saksikan pertandingan seru dan dukung pemain favorit Anda di turnamen musim panas kami yang bergengsi.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuCzC8GGHjURGX4hWFoQ8HW0B9gQ4UB18LRL_YvJGnGQ2NhuvaERX2uf6m_J-VShYLBy5-vKswIDcblkHdQ8HoLpYzHFMq3EFJkdal6q0gVuLne73ujXk_I1iQANTz1gLWyIOBctfn8HdMgOBY0JZNCFf_y4pL1XKYx9uYUel_b4uu09dcIu0MKoTzj_UfLJvRRFnZ-glQVhqHSBIhM2Q4I_3R99yxSJhPWkoky2mH82VccCmuW8ZGi_-GZmmiIdvrY_1JJsi8HdVn-a",
   },
   {
-    title: "Pelatihan Intensif",
+    title: "Pelatihan Intensif 🔥",
     description:
-      "Tingkatkan keterampilan Anda dengan pelatihan intensif bersama pelatih profesional.",
+      "Tingkatkan keterampilan Anda secara drastis dengan pelatihan intensif bersama pelatih profesional bersertifikat.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuASBp1KXetGsPZlJ3N3NJr8q9ZoCF4rd1OQkgVovF77eVa2k0GYzsWnxR8hWAg3K2zegOl7RPzZFuLM9vKLjgou2YoXgCRf7CMluim15AIhSOHVTHFkXULU8C_Wa6zIcxv956ot5WR5Soubad9jGotSgbiPw2wpb8Ad1mUQQpLTJY2SlMXVsiquFomm254cv1DCSEqyYvs_kncU_UZauV_gHG2Kym4q8JNfOwuVGB8wzu5IRSuHFyItPoacr5e141B2q5XJYsow36CZ",
   },
   {
-    title: "Malam Sosial Tenis",
+    title: "Malam Sosial Tenis 🎉",
     description:
-      "Nikmati malam yang menyenangkan dengan anggota klub lainnya, bermain tenis santai, dan bersosialisasi.",
+      "Nikmati malam yang menyenangkan, bermain tenis santai, dan bersosialisasi dengan anggota klub lainnya.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuCzZrFKTtR1VZHUUqpp8pHZVmlJXqaU7qGWHl1E89LciZRTwb_eemXZdnOcHMiMyUubejsDSYrg466Z6DTyXbfu5raYCjQUOg9aC6c6dlNlw0I5COlZFT_gohVBZkBZWV5zb5YSWZhXk-z07ee2j0lj35GfQP84XD6t1MmD8miFoRlotEWlXeTL5kMY2-vPEBRQ4omenpkoiwt8vlU7GCsO7Jk1a5Mr47rPgujHDLhu3HEN4WjZP4EeoXs6d3c5Uayvh56aMFj2SoUZ",
   },
@@ -30,84 +34,103 @@ const events = [
 export default function Home() {
   return (
     <main>
+      {/* 1. Hero Section (Banner Utama) 🎾 */}
       <section
-        className="relative flex min-h-[60vh] items-center justify-center py-20 text-center text-white"
+        className="relative flex min-h-[75vh] items-center justify-center py-24 text-center text-white"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkquaFEUXxusSF6Ghct5VFcaJz9hDPXI-0cXojaB7l0xQEdXv4UZOGS4VMP6czpsEnAUSrtgIrfwbn76S_aPGAziWU0QI1wjT2-x1C7SsQGGY5onWpamLbQ2-WlVHvP2rqVzfJhpGvXv2QTfx_tO--wfQi8jmf3U5ZcM7Y39-438rHMmvm_GrVNBArY-iEO902dcDb3fOq06rU69pPkn_krfQhjlxNvN3ghB5vNzINsbpm6-EA7MrqMH4a8hkP01WmcIpXMjuyt6F5")',
+            'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkquaFEUXxusSF6Ghct5VFcaJz9hDPXI-0cXojaB7l0xQEdXv4UZOGS4VMP6czpsEnAUSrtgIrfwbn76S_aPGAziWU0QI1wjT2-x1C7SsQGGY5onWpamLbQ2-WlVHvP2rqVzfJhpGvXv2QTfx_tO--wfQi8jmf3U5ZcM7Y39-438rHMmvm_GrVNBArY-iEO902dcDb3fOq06rU69pPkn_krfQhjlxNvN3ghB5vNzINsbpm6-EA7MrqMH4a8hkP01WmcIpXMjuyt6F5")',
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-black tracking-tighter sm:text-5xl md:text-6xl">
-            Selamat Datang di Wonder Wo 'N Man Tennis Club
+        <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl">
+            Selamat Datang di{" "}
+            <span className="text-yellow-400">Wonder Wo 'N Man</span> Tennis Club
           </h1>
-          <p className="mt-4 text-base font-light leading-relaxed sm:text-lg">
-           Tempat di mana semangat, gaya hidup sehat, dan keseruan tenis bertemu!
-          Bergabunglah dengan Wonder Wo 'N Man Tennis Club untuk menikmati tenis di fasilitas modern bersama komunitas yang hangat dan penuh energi. 🌟
+          <p className="mt-6 text-lg font-light leading-relaxed sm:text-xl md:text-2xl">
+            Tempat di mana semangat, gaya hidup sehat, dan keseruan tenis
+            bertemu! Bergabunglah dengan kami dan nikmati fasilitas modern,
+            pelatih ahli, serta komunitas yang suportif.
+            <span className="ml-2 text-yellow-400">🌟</span>
           </p>
-          <Button className="mt-8 rounded-lg bg-primary px-6 py-3 text-base font-bold text-white transition-transform hover:scale-105">
-            Bergabung Sekarang
-          </Button>
+          <div className="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <Button className="rounded-full bg-green-600 hover:bg-green-700 px-8 py-3 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02]">
+              Bergabung Sekarang
+            </Button>
+          </div>
         </div>
       </section>
-      <section className="py-16 sm:py-20">
+
+      <hr className="my-0 border-gray-100" />
+
+      {/* 2. Keunggulan Klub 🥇 */}
+      <section className="bg-gray-50 py-16 dark:bg-slate-800/50 sm:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-10 text-center text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="text-center">
+            <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Mengapa Memilih Kami?
+            </h2>
+            <p className="mt-4 max-w-3xl mx-auto text-xl text-slate-600 dark:text-slate-400">
+              Wonder Wo 'N Man Tennis Club menghadirkan pengalaman tenis terbaik
+              dengan fokus pada tiga pilar utama.
+            </p>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-3">
+            <FeatureCard
+              icon={<Users className="h-10 w-10 text-primary-500" />}
+              title="Lapangan Tenis Modern"
+              description="Nikmati permainan di lapangan berstandar internasional dengan permukaan berkualitas tinggi dan pencahayaan LED yang optimal."
+            />
+            <FeatureCard
+              icon={<Trophy className="h-10 w-10 text-primary-500" />}
+              title="Pelatih Profesional"
+              description="Akses ke pelatih bersertifikat dengan pengalaman luas, siap membantu Anda meraih potensi maksimal."
+            />
+            <FeatureCard
+              icon={<HeartHandshake className="h-10 w-10 text-primary-500" />}
+              title="Komunitas yang Aktif"
+              description="Bergabunglah dengan keluarga tenis yang ramah dan berpartisipasi dalam kegiatan sosial mingguan serta turnamen internal."
+            />
+          </div>
+        </div>
+      </section>
+
+      <hr className="my-0 border-gray-200" />
+
+      {/* 3. Sorotan Kegiatan Terbaru 📅 */}
+      <section className="py-16 sm:py-24 bg-white dark:bg-slate-900">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="mb-12 text-center text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Sorotan Kegiatan Terbaru
           </h2>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
-              <EventCard key={event.title} {...event} />
+              <EventCard
+                key={event.title}
+                {...event}
+              />
             ))}
           </div>
         </div>
       </section>
-      <section className="bg-white py-16 dark:bg-slate-800/50 sm:py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Bagian Judul */}
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Mengapa Memilih Wonder Wo 'N Man Tennis Club?
-            </h2>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400">
-            Wonder Wo 'N Man Tennis Club menghadirkan pengalaman tenis terbaik dengan fasilitas modern, pelatih profesional, dan komunitas yang dinamis.
-            Tempat sempurna untuk berlatih, berkembang, dan menikmati setiap permainan dengan semangat juara. 🎾
-            </p>
-          </div>
 
-          {/* Bagian Fitur */}
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3">
-            <FeatureCard
-              icon={<Users className="h-8 w-8" />}
-              title="Lapangan Tenis Modern"
-              description="Lapangan tenis dengan permukaan berkualitas tinggi dan pencahayaan yang baik."
-            />
-            <FeatureCard
-              icon={<Award className="h-8 w-8" />}
-              title="Pelatih Profesional"
-              description="Pelatih bersertifikat dengan pengalaman luas dalam melatih berbagai tingkat pemain."
-            />
-            <FeatureCard
-              icon={<HeartHandshake className="h-8 w-8" />}
-              title="Komunitas yang Aktif"
-              description="Komunitas yang ramah dan suportif dengan berbagai kegiatan sosial dan turnamen."
-            />
-          </div>
-        </div>
-      </section>
-      <section className="py-16 sm:py-20">
+      <hr className="my-0 border-gray-200" />
+
+      {/* 4. Call-to-Action 🚀 */}
+      <section className="py-16 sm:py-24 bg-white dark:bg-slate-900">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Siap Meningkatkan Permainan Anda?
           </h2>
-          <p className="mt-4 max-w-xl mx-auto text-lg text-slate-600 dark:text-slate-400">
-            Bergabunglah dengan Wonder Wo 'N Man Tennis Club dan mulailah perjalanan
-            tenis Anda bersama kami.
+          <p className="mt-4 max-w-2xl mx-auto text-xl text-slate-600 dark:text-slate-400">
+            Jangan tunda lagi! Bergabunglah dengan Wonder Wo 'N Man Tennis Club
+            hari ini dan mulailah perjalanan tenis Anda bersama komunitas juara.
           </p>
-          <Button className="mt-8 rounded-lg bg-primary px-8 py-3 text-base font-bold text-white transition-transform hover:scale-105">
+          <Button className="mt-8 rounded-full bg-green-600 hover:bg-green-700 px-12 py-4 text-xl font-bold text-white transition-all duration-300 hover:scale-105 shadow-lg">
             Bergabung Sekarang
           </Button>
         </div>
