@@ -1,24 +1,31 @@
+import Link from "next/link";
+
   export default function Footer() {
   return (
     <footer className="bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800">
       <div className="container mx-auto px-4 py-10 text-center text-slate-500 dark:text-slate-400 sm:px-6 lg:px-8">
         {/* Navigasi Footer */}
+    
         <div className="flex flex-wrap items-center justify-center gap-6">
-          <a className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">
+          <Link className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="/">
             Beranda
-          </a>
-          <a className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">
+
+          </Link>
+          <Link className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="tentang-kami">
             Tentang Kami
-          </a>
-          <a className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">
+          </Link>
+
+          <Link className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="kegiatan">
             Kegiatan
-          </a>
-          <a className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">
+          </Link>
+
+          <Link className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="galeri">
             Galeri
-          </a>
-          <a className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">
+          </Link>
+
+          <Link className="text-sm font-medium hover:text-primary dark:hover:text-primary" href="kontak">
             Kontak
-          </a>
+          </Link>
         </div>
 
         {/* Copyright */}

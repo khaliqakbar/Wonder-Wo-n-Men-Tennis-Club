@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Users, Trophy, HeartHandshake } from "lucide-react";
+import Link from "next/link";
 
 const about = [
   {
@@ -64,22 +65,22 @@ export default function Page() {
 
           <div className="grid md:grid-cols-2 gap-4 items-stretch">
             {/* Card Misi Kami (Kiri) */}
-<div
-  className={`p-8 rounded-xl shadow-lg ${LIGHT_BG} dark:bg-gray-800 h-full flex flex-col justify-between`}
->
-  <h3 className={`text-2xl font-bold ${PRIMARY_COLOR_CLASS} mb-4`}>
-    Misi Kami
-  </h3>
-  <p className="text-gray-700 dark:text-gray-300 text-base leading-relaxed flex-1">
-    Tempat di mana <span className="font-semibold text-green-700 dark:text-green-400">semangat</span>, 
-    gaya hidup sehat, dan <span className="italic">keseruan tenis</span> bertemu!  
-    Bergabunglah dengan <strong>Wonder Wo 'N Man Tennis Club</strong> untuk menikmati tenis 
-    di fasilitas modern bersama komunitas yang hangat dan penuh energi. 🌟  
-    <br /><br />
-    Kami tidak hanya bermain tenis — kami membangun <span className="underline decoration-green-500">komunitas olahraga</span> 
-    yang penuh inspirasi dan kebersamaan, tempat setiap pukulan membawa semangat baru. 💪🎾
-  </p>
-</div>
+          <div
+            className={`p-8 rounded-xl shadow-lg ${LIGHT_BG} dark:bg-gray-800 h-full flex flex-col justify-between`}
+          >
+            <h3 className={`text-2xl font-bold ${PRIMARY_COLOR_CLASS} mb-4`}>
+              Misi Kami
+            </h3>
+            <p className="text-gray-700 dark:text-gray-300 text-base leading-relaxed flex-1">
+              Tempat di mana <span className="font-semibold text-green-700 dark:text-green-400">semangat</span>, 
+              gaya hidup sehat, dan <span className="italic">keseruan tenis</span> bertemu!  
+              Bergabunglah dengan <strong>Wonder Wo 'N Man Tennis Club</strong> untuk menikmati tenis 
+              di fasilitas modern bersama komunitas yang hangat dan penuh energi. 🌟  
+              <br /><br />
+              Kami tidak hanya bermain tenis — kami membangun <span className="underline decoration-green-500">komunitas olahraga </span> 
+              yang penuh inspirasi dan kebersamaan, tempat setiap pukulan membawa semangat baru. 💪🎾
+            </p>
+          </div>
 
 
             {/* Kartu Keunggulan (Kanan) */}
@@ -110,19 +111,21 @@ export default function Page() {
       {/* 3. Tombol Aksi */}
       <div className="flex flex-wrap gap-4 justify-center py-10 px-4">
         {/* Tombol Jadwal Kegiatan */}
+        <Link href="kegiatan">
         <Button
-          className={`items-center justify-center rounded-lg h-12 px-5 transition-all duration-300 transform hover:scale-105 shadow-lg ${PRIMARY_BG_CLASS} text-white hover:bg-green-700 font-bold`}
-        >
+          className={`items-center justify-center rounded-lg h-12 px-5 transition-all duration-300 transform hover:scale-105 shadow-lg ${PRIMARY_BG_CLASS} text-white hover:bg-green-700 font-bold`}>
           Jadwal Kegiatan
         </Button>
+        </Link>
 
         {/* Tombol Galeri Kegiatan */}
+        <Link href="galeri">
         <Button
           variant="outline"
-          className={`flex items-center justify-center rounded-lg h-12 px-5 font-bold transition-all duration-300 transform hover:scale-105 bg-white border-2 border-green-600 text-green-600 hover:bg-green-50/50`}
-        >
+          className={`flex items-center justify-center rounded-lg h-12 px-5 font-bold transition-all duration-300 transform hover:scale-105 bg-white border-2 border-green-600 text-green-600 hover:bg-green-50/50`}>
           Galeri Kegiatan
         </Button>
+        </Link>
       </div>
     </div>
   );
