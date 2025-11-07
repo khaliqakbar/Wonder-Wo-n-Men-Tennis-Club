@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { Users, Trophy, HeartHandshake } from "lucide-react";
+import { HeartHandshake, Trophy, Users } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const about = [
   {
@@ -21,10 +21,6 @@ const about = [
 ];
 
 export default function Page() {
-  const PRIMARY_COLOR_CLASS = "text-green-600";
-  const PRIMARY_BG_CLASS = "bg-green-600";
-  const LIGHT_BG = "bg-gray-50";
-  const FEATURE_BG = "bg-gray-100/50";
 
   return (
     <div className="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col">
@@ -43,14 +39,14 @@ export default function Page() {
             Tennis Club
           </h1>
           <p className="mt-6 text-lg font-light leading-relaxed sm:text-xl md:text-2xl text-gray-200">
-            <strong>Datang Main Senang</strong> salah satu program kegiatan Wonder Wo 'n Men Tennis Club yang agenda kegiatannya adalah full play atau full permainan. 
-            Namun disediakan juga pelatih bagi yang memerlukan drill dan coaching untuk mengasah keterampilan bagi yang memerlukan, 
-            dengan catatan datang lebih awal. 
+            <strong>Datang Main Senang</strong> salah satu program kegiatan
+            Wonder Wo 'n Men Tennis Club yang agenda kegiatannya adalah full
+            play atau full permainan. Namun disediakan juga pelatih bagi yang
+            memerlukan drill dan coaching untuk mengasah keterampilan bagi yang
+            memerlukan, dengan catatan datang lebih awal.
           </p>
         </div>
       </section>
-
-      <hr className="my-0 border-gray-100" />
 
       {/* 2️⃣ Filosofi Kami Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#1a2c1a] flex-1">
@@ -58,9 +54,9 @@ export default function Page() {
           <div className="grid md:grid-cols-2 gap-6 items-stretch">
             {/* Misi Kami */}
             <div
-              className={`p-8 rounded-xl shadow-lg ${LIGHT_BG} dark:bg-gray-800 h-full flex flex-col justify-between`}
+              className={`p-8 rounded-xl shadow-lg bg-gray-50 dark:bg-gray-800 h-full flex flex-col justify-between`}
             >
-              <h3 className={`text-2xl font-bold ${PRIMARY_COLOR_CLASS} mb-4`}>
+              <h3 className={`text-2xl font-bold text-green-600 mb-4`}>
                 Misi Kami
               </h3>
               <p className="text-gray-700 dark:text-gray-300 text-base leading-relaxed flex-1">
@@ -71,12 +67,15 @@ export default function Page() {
                 , gaya hidup sehat, dan{" "}
                 <span className="italic">keseruan Tennis</span> bertemu!
                 Bergabunglah dengan{" "}
-                <strong>Wonder Wo 'n Men Tennis Club</strong> untuk menikmati tenis
-                di fasilitas modern bersama komunitas yang hangat dan penuh energi. 🌟
+                <strong>Wonder Wo 'n Men Tennis Club</strong> untuk menikmati
+                tenis di fasilitas modern bersama komunitas yang hangat dan
+                penuh energi. 🌟
               </p>
 
               <div className="mt-6">
-                <h4 className={`text-2xl font-bold ${PRIMARY_COLOR_CLASS} mb-2`}>
+                <h4
+                  className={`text-2xl font-bold text-green-600 mb-2`}
+                >
                   Motto Kami
                 </h4>
                 <p className="text-gray-700 dark:text-gray-300">
@@ -91,9 +90,9 @@ export default function Page() {
               {about.map(({ icon, title, desc }) => (
                 <div
                   key={title}
-                  className={`flex items-start gap-4 p-4 rounded-xl shadow-md ${FEATURE_BG} dark:bg-gray-700/50`}
+                  className={`flex items-start gap-4 p-4 rounded-xl shadow-md bg-gray-100/50 dark:bg-gray-700/50`}
                 >
-                  <div className={`text-primary ${PRIMARY_COLOR_CLASS}`}>
+                  <div className={`text-primary`}>
                     {icon}
                   </div>
                   <div>
@@ -114,21 +113,21 @@ export default function Page() {
       {/* 3️⃣ Tombol Aksi */}
       <div className="flex flex-wrap gap-4 justify-center py-10 px-4">
         {/* Jadwal Kegiatan */}
-        <Link href="/kegiatan">
+        <Link href="kegiatan/peraturan">
           <Button
-            className={`items-center justify-center rounded-lg h-12 px-5 transition-all duration-300 transform hover:scale-105 shadow-lg ${PRIMARY_BG_CLASS} text-white hover:bg-green-700 font-bold`}
+            size={"xl"}
           >
-            Jadwal Kegiatan
+            Peraturan
           </Button>
         </Link>
 
         {/* Galeri */}
-        <Link href="/galeri">
+        <Link href="kegiatan/persyaratan">
           <Button
             variant="outline"
-            className="flex items-center justify-center rounded-lg h-12 px-5 font-bold transition-all duration-300 transform hover:scale-105 bg-white border-2 border-green-600 text-green-600 hover:bg-green-50/50"
+            size={"xl"}
           >
-            Galeri Kegiatan
+            Persyaratan
           </Button>
         </Link>
       </div>
