@@ -35,7 +35,7 @@ export default function Page() {
       >
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl">
-            Tentang <span className="text-yellow-400">Wonder Wo 'N Men</span>{" "}
+            Tentang <span className="text-yellow-400">Wonder Wo 'n Men</span>{" "}
             Tennis Club
           </h1>
           <p className="mt-6 text-lg font-light leading-relaxed sm:text-xl md:text-2xl text-gray-200">
@@ -110,27 +110,26 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 3️⃣ Tombol Aksi */}
-      <div className="flex flex-wrap gap-4 justify-center py-10 px-4">
-        {/* Jadwal Kegiatan */}
-        <Link href="kegiatan/peraturan">
-          <Button
-            size={"xl"}
-          >
-            Peraturan
-          </Button>
-        </Link>
+     {/* 3️⃣ Tombol Aksi */}
+    <div className="flex flex-wrap gap-4 justify-center py-10 px-4">
+    {/* Tombol Peraturan */}
+    <Link href="/tentang-kami/peraturan" passHref>
+    <Button size="xl" className="shadow-md hover:scale-105 transition-transform duration-300">
+      Peraturan
+    </Button>
+  </Link>
 
-        {/* Galeri */}
-        <Link href="kegiatan/persyaratan">
-          <Button
-            variant="outline"
-            size={"xl"}
-          >
-            Persyaratan
-          </Button>
-        </Link>
-      </div>
-    </div>
+  {/* Tombol Persyaratan */}
+  <Link href="/tentang-kami/persyaratan" passHref>
+    <Button
+      variant="outline"
+      size="xl"
+      className="hover:bg-green-50 dark:hover:bg-gray-800 shadow-sm hover:scale-105 transition-transform duration-300"
+    >
+      Persyaratan
+    </Button>
+  </Link>
+</div>
+</div>
   );
 }

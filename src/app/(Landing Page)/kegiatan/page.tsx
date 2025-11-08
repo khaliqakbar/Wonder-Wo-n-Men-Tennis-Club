@@ -20,7 +20,7 @@ export default function Page() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-foreground mb-4 text-balance">
-            Jadwal Kegiatan
+            Jadwal Kegiatan Tennis
           </h1>
           <p className="text-muted-foreground text-balance max-w-2xl mx-auto">
             Ikuti terus jadwal kegiatan Tennis terbaru kami. Jangan lewatkan

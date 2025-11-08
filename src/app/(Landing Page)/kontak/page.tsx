@@ -28,7 +28,7 @@ const DARK_BG = "dark:bg-[#1a2c1a]";
           </h2>
           <p className="mt-6 text-lg font-light leading-relaxed sm:text-xl md:text-2xl text-gray-200">
             Punya pertanyaan tentang pendaftaran, jadwal latihan, atau
-            acara tenis ? Jangan ragu untuk menghubungi kami melalui
+            acara Tennis Jangan ragu untuk menghubungi kami melalui
             formulir atau kontak di bawah ini. Tim kami siap membantu Anda 💬
           </p>
         </div>
@@ -52,8 +52,7 @@ const DARK_BG = "dark:bg-[#1a2c1a]";
                   <div>
                     <p className="font-bold text-gray-900 dark:text-white">Alamat Klub</p>
                     <p className="text-sm md:text-base">
-                      Sekretariat Klub Tenis, Gedung Pusat Kegiatan Mahasiswa Lt. 2,
-                      Universitas Maju Jaya, Jakarta Selatan.
+                     Lapangan Tenis Pemda Cimahi
                     </p>
                   </div>
                 </li>
