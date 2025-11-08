@@ -19,9 +19,9 @@ const events = [
       "https://lh3.googleusercontent.com/aida-public/AB6AXuASBp1KXetGsPZlJ3N3NJr8q9ZoCF4rd1OQkgVovF77eVa2k0GYzsWnxR8hWAg3K2zegOl7RPzZFuLM9vKLjgou2YoXgCRf7CMluim15AIhSOHVTHFkXULU8C_Wa6zIcxv956ot5WR5Soubad9jGotSgbiPw2wpb8Ad1mUQQpLTJY2SlMXVsiquFomm254cv1DCSEqyYvs_kncU_UZauV_gHG2Kym4q8JNfOwuVGB8wzu5IRSuHFyItPoacr5e141B2q5XJYsow36CZ",
   },
   {
-    title: "Malam Sosial Tenis 🎉",
+    title: "Malam Sosial Tennis 🎉",
     description:
-      "Nikmati malam yang menyenangkan, bermain tenis santai, dan bersosialisasi dengan anggota klub lainnya.",
+      "Nikmati malam yang menyenangkan, bermain tennis santai, dan bersosialisasi dengan anggota klub lainnya.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuCzZrFKTtR1VZHUUqpp8pHZVmlJXqaU7qGWHl1E89LciZRTwb_eemXZdnOcHMiMyUubejsDSYrg466Z6DTyXbfu5raYCjQUOg9aC6c6dlNlw0I5COlZFT_gohVBZkBZWV5zb5YSWZhXk-z07ee2j0lj35GfQP84XD6t1MmD8miFoRlotEWlXeTL5kMY2-vPEBRQ4omenpkoiwt8vlU7GCsO7Jk1a5Mr47rPgujHDLhu3HEN4WjZP4EeoXs6d3c5Uayvh56aMFj2SoUZ",
   },
@@ -77,7 +77,7 @@ export default function Home() {
             <FeatureCard
               icon={<Users className="h-10 w-10 text-primary-500" />}
               title="Lapangan Tenis Modern"
-              description="Nikmati permainan di lapangan berstandar internasional dengan permukaan berkualitas tinggi dan pencahayaan LED optimal."
+              description="Nikmati permainan di lapangan berstandar internasional dengan permukaan berkualitas tinggi."
             />
             <FeatureCard
               icon={<Trophy className="h-10 w-10 text-primary-500" />}

@@ -6,9 +6,11 @@ const footerLinks = [
     title: "Navigasi Cepat",
     links: [
       { name: "Beranda", href: "/" },
-      { name: "Tentang Kami", href: "/tentang-kami" },
       { name: "Kegiatan", href: "/kegiatan" },
+      { name: "Turnamen", href: "/turnamen"},
+      { name: "Tentang Kami", href: "/tentang-kami" },
       { name: "Galeri", href: "/galeri" },
+      { name: "Kontak", href: "/kontak"},
     ],
   },
 ];

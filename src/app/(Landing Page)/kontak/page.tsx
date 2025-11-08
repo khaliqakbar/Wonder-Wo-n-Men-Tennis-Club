@@ -71,7 +71,7 @@ const DARK_BG = "dark:bg-[#1a2c1a]";
                   <Mail className={`w-6 h-6 flex-shrink-0 ${PRIMARY_COLOR_CLASS}`} />
                   <div>
                     <p className="font-bold text-gray-900 dark:text-white">Email Resmi</p>
-                    <p className="text-sm md:text-base">kontak@teniskampus.ac.id</p>
+                    <p className="text-sm md:text-base">wonderwo'nmen@gmail.com</p>
                   </div>
                 </li>
               </ul>
